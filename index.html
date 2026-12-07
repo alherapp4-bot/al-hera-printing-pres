@@ -264,48 +264,39 @@
     </div>
   </section>
 
-  <!-- Custom Photo Sample Gallery Section -->
+  <!-- Customer View-Only Sample Gallery Section -->
   <section id="samples" class="py-16 sm:py-20 bg-slate-50 border-y border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div>
-          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tracking-wide mb-3">
-            কাজের স্যাম্পল গ্যালারি
-          </span>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-2">
-            আমাদের কাজের নমুনা ছবি
-          </h2>
-          <p class="text-slate-600 text-sm sm:text-base max-w-2xl">
-            আপনি নিজের মোবাইল বা কম্পিউটার থেকে দোকানের কাজের ছবি সহজেই এখানে যুক্ত করতে পারবেন। কাস্টমাররা যেকোনো ছবি বড় করে দেখে অর্ডার করতে পারবেন।
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button onclick="openUploadSampleModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold shadow-md shadow-cyan-600/20 transition cursor-pointer">
-            <i class="fa-solid fa-cloud-arrow-up"></i>
-            <span>+ ছবি যোগ করুন</span>
-          </button>
-          <button onclick="openManageSamplesModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 text-sm font-bold border border-slate-200 transition cursor-pointer">
-            <i class="fa-solid fa-sliders text-slate-600"></i>
-            <span>ম্যানেজ করুন (<span id="sampleCountBadge">0</span>)</span>
-          </button>
-        </div>
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tracking-wide mb-3">
+          কাজের স্যাম্পল গ্যালারি
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-2">
+          আমাদের কাজের নমুনা ছবি
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          আমাদের তৈরি করা বিভিন্ন কাজের নমুনা দেখুন এবং পছন্দমতো ডিজাইনের জন্য সরাসরি অর্ডার করুন।
+        </p>
       </div>
 
-      <div id="sampleFilterBar" class="flex items-center gap-2 overflow-x-auto pb-3 mb-8"></div>
+      <!-- Category Filter Tabs -->
+      <div id="sampleFilterBar" class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-3 mb-8"></div>
+
+      <!-- Samples Grid -->
       <div id="samplesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
 
-      <div id="emptySamplesBox" class="hidden text-center py-14 px-6 rounded-3xl bg-white border-2 border-dashed border-slate-200">
+      <!-- Empty State (View-Only, No Upload Button) -->
+      <div id="emptySamplesBox" class="hidden text-center py-14 px-6 rounded-3xl bg-white border border-slate-200">
         <div class="w-16 h-16 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-2xl mx-auto mb-4">
           <i class="fa-regular fa-images"></i>
         </div>
-        <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">এই ক্যাটাগরিতে এখনো কোনো ছবি যোগ করা হয়নি</h3>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">কাজের স্যাম্পল ছবি শীঘ্রই যুক্ত করা হচ্ছে</h3>
         <p class="text-sm text-slate-600 max-w-md mx-auto mb-5">
-          আপনার ফোন বা কম্পিউটার থেকে ভিজিটিং কার্ড, ব্যানার, বিয়ের কার্ড বা ক্যাশ মেমোর ছবি আপলোড করে গ্যালারি সাজান।
+          এই ক্যাটাগরির কাজের স্যাম্পল দেখতে বা সরাসরি অর্ডার করতে আমাদের হোয়াটসঅ্যাপে যোগাযোগ করুন।
         </p>
-        <button onclick="openUploadSampleModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold transition cursor-pointer">
-          <i class="fa-solid fa-plus"></i>
-          <span>প্রথম ছবি যোগ করুন</span>
+        <button onclick="openOrderModal('সাধারণ অর্ডার', 'কাজের স্যাম্পল দেখতে চাই')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition cursor-pointer">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>WhatsApp-এ স্যাম্পল চান</span>
         </button>
       </div>
     </div>
@@ -520,90 +511,7 @@
     </div>
   </div>
 
-  <!-- Upload Sample Photo Modal -->
-  <div id="uploadSampleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-100 relative max-h-[92vh] overflow-y-auto">
-      <button onclick="closeUploadSampleModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center absolute top-5 right-5 transition cursor-pointer" aria-label="বন্ধ করুন">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <div class="flex items-center gap-2 text-cyan-700 text-xs font-bold mb-1">
-        <i class="fa-solid fa-camera-retro"></i>
-        <span>কাজের স্যাম্পল ছবি আপলোড</span>
-      </div>
-      <h3 class="text-xl font-extrabold text-slate-900 mb-1">গ্যালারিতে নতুন ছবি যোগ করুন</h3>
-      <p class="text-xs text-slate-500 mb-5">মোবাইল বা কম্পিউটার থেকে কাজের ছবি বেছে নিয়ে নাম ও ক্যাটাগরি দিন। ছবিটি আপনার এই ব্রাউজারে সেভ থাকবে।</p>
-
-      <form id="uploadSampleForm" onsubmit="saveNewSample(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">ছবি নির্বাচন করুন *</label>
-          <label class="flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-cyan-300 hover:border-cyan-500 bg-cyan-50/40 rounded-2xl cursor-pointer transition overflow-hidden relative">
-            <img id="samplePreviewImg" src="" alt="প্রিভিউ" class="hidden w-full h-full object-contain bg-slate-100" />
-            <div id="sampleUploadPlaceholder" class="flex flex-col items-center justify-center text-center p-4">
-              <i class="fa-solid fa-image text-3xl text-cyan-600 mb-2"></i>
-              <span class="text-sm font-bold text-slate-800">ছবি সিলেক্ট করতে এখানে ক্লিক করুন</span>
-              <span class="text-xs text-slate-500 mt-1">JPG, PNG বা WEBP ছবি সাপোর্ট করে</span>
-            </div>
-            <input type="file" id="sampleFileInput" accept="image/*" required onchange="previewSampleFile(event)" class="hidden" />
-          </label>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-3.5">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">কাজের শিরোনাম *</label>
-            <input type="text" id="sampleTitleInput" required placeholder="যেমন: ম্যাট ভিজিটিং কার্ড" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cyan-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">ক্যাটাগরি *</label>
-            <select id="sampleCategoryInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-800 focus:outline-none focus:border-cyan-500">
-              <option value="ভিজিটিং কার্ড">ভিজিটিং কার্ড</option>
-              <option value="পোস্টার ও লিফলেট">পোস্টার ও লিফলেট</option>
-              <option value="ব্যানার ও ফেস্টুন">ব্যানার ও ফেস্টুন</option>
-              <option value="ব্রোশিউর ও ক্যাশ মেমো">ব্রোশিউর ও ক্যাশ মেমো</option>
-              <option value="স্টিকার ও সিল">স্টিকার ও সিল</option>
-              <option value="বিয়ের কার্ড">বিয়ের কার্ড</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)</label>
-          <input type="text" id="sampleDescInput" placeholder="যেমন: ৩০০ গ্রাম আর্ট কার্ড, উভয় পাশে প্রিন্ট" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cyan-500" />
-        </div>
-
-        <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-600/20 transition cursor-pointer">
-          <i class="fa-solid fa-check"></i>
-          <span>গ্যালারিতে সেভ করুন</span>
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Manage Samples Modal -->
-  <div id="manageSamplesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-slate-100 relative max-h-[88vh] flex flex-col">
-      <button onclick="closeManageSamplesModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center absolute top-5 right-5 transition cursor-pointer" aria-label="বন্ধ করুন">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <h3 class="text-xl font-extrabold text-slate-900 mb-1">স্যাম্পল ছবি ম্যানেজ করুন</h3>
-      <p class="text-xs text-slate-500 mb-4">এখান থেকে যেকোনো ছবি মুছে ফেলতে বা ব্যাকআপ ফাইল ডাউনলোড করতে পারবেন।</p>
-
-      <div id="manageSamplesList" class="overflow-y-auto space-y-3 pr-1 flex-1"></div>
-
-      <div class="pt-4 mt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <button onclick="exportSamplesBackup()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
-          <i class="fa-solid fa-download"></i>
-          <span>ব্যাকআপ সেভ করুন</span>
-        </button>
-        <button onclick="closeManageSamplesModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition cursor-pointer">
-          সম্পন্ন
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Lightbox Modal -->
+  <!-- Lightbox Modal for Viewing Sample (View-Only) -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-xs p-4" onclick="closeLightbox(event)">
     <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
       <div class="bg-slate-900 flex items-center justify-center max-h-[65vh] overflow-hidden relative">
@@ -628,7 +536,6 @@
 
   <script>
     const WHATSAPP_NUMBER = '8801645828084';
-    const STORAGE_KEY = 'al_hera_printing_samples_v1';
 
     const servicesData = [
       {
@@ -730,6 +637,18 @@
       'সামাজিক অনুষ্ঠান'
     ];
 
+    // আপনার নিজের আপলোড করা স্যাম্পল ছবির তালিকা (শুধুমাত্র আপনি কোডে যুক্ত করবেন, কাস্টমার আপলোড করতে পারবেন না)
+    const sampleGalleryItems = [
+      // উদাহরণ: GitHub-এ ছবি আপলোড করলে নিচের মতো করে যোগ করবেন:
+      // {
+      //   id: 'sample-1',
+      //   title: 'ম্যাট ভিজিটিং কার্ড ডিজাইন',
+      //   category: 'ভিজিটিং কার্ড',
+      //   desc: 'প্রিমিয়াম আর্ট কার্ড ও ম্যাট লেমিনেশন',
+      //   image: './visiting-card-sample.jpg'
+      // }
+    ];
+
     const sampleCategories = [
       'সবগুলো',
       'ভিজিটিং কার্ড',
@@ -742,7 +661,6 @@
 
     let activeServiceGroup = 'সবগুলো সেবা (১০)';
     let activeSampleCategory = 'সবগুলো';
-    let userSamples = [];
 
     function renderServiceFilters() {
       const bar = document.getElementById('serviceFilterBar');
@@ -822,27 +740,6 @@
       `;
     }
 
-    function loadUserSamples() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        userSamples = raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        userSamples = [];
-      }
-      document.getElementById('sampleCountBadge').textContent = userSamples.length;
-    }
-
-    function saveSamplesToStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(userSamples));
-        document.getElementById('sampleCountBadge').textContent = userSamples.length;
-        return true;
-      } catch (err) {
-        alert('ছবির সাইজ বড় হওয়ায় ব্রাউজারে সেভ করা যাচ্ছে না। একটু ছোট বা কম রেজোলিউশনের ছবি ব্যবহার করে চেষ্টা করুন।');
-        return false;
-      }
-    }
-
     function renderSampleFilters() {
       const bar = document.getElementById('sampleFilterBar');
       bar.innerHTML = sampleCategories.map((cat) => {
@@ -873,8 +770,8 @@
       const emptyBox = document.getElementById('emptySamplesBox');
 
       const filtered = activeSampleCategory === 'সবগুলো'
-        ? userSamples
-        : userSamples.filter((item) => item.category === activeSampleCategory);
+        ? sampleGalleryItems
+        : sampleGalleryItems.filter((item) => item.category === activeSampleCategory);
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
@@ -910,163 +807,8 @@
       `).join('');
     }
 
-    function openUploadSampleModal() {
-      document.getElementById('uploadSampleForm').reset();
-      const preview = document.getElementById('samplePreviewImg');
-      const placeholder = document.getElementById('sampleUploadPlaceholder');
-      preview.src = '';
-      preview.classList.add('hidden');
-      placeholder.classList.remove('hidden');
-
-      const modal = document.getElementById('uploadSampleModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeUploadSampleModal() {
-      const modal = document.getElementById('uploadSampleModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function previewSampleFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const preview = document.getElementById('samplePreviewImg');
-        const placeholder = document.getElementById('sampleUploadPlaceholder');
-        preview.src = e.target.result;
-        preview.classList.remove('hidden');
-        placeholder.classList.add('hidden');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function compressImageDataUrl(dataUrl, maxWidth = 1000, quality = 0.78) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = function () {
-          let { width, height } = img;
-          if (width > maxWidth) {
-            height = Math.round((height * maxWidth) / width);
-            width = maxWidth;
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', quality));
-        };
-        img.onerror = () => resolve(dataUrl);
-        img.src = dataUrl;
-      });
-    }
-
-    async function saveNewSample(event) {
-      event.preventDefault();
-      const fileInput = document.getElementById('sampleFileInput');
-      const file = fileInput.files[0];
-      if (!file) return;
-
-      const title = document.getElementById('sampleTitleInput').value.trim();
-      const category = document.getElementById('sampleCategoryInput').value;
-      const desc = document.getElementById('sampleDescInput').value.trim();
-
-      const rawDataUrl = await new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => resolve(e.target.result);
-        reader.readAsDataURL(file);
-      });
-
-      const compressedImage = await compressImageDataUrl(rawDataUrl);
-
-      const newSample = {
-        id: 'sample_' + Date.now(),
-        title,
-        category,
-        desc,
-        image: compressedImage,
-        createdAt: new Date().toISOString()
-      };
-
-      userSamples.unshift(newSample);
-      if (saveSamplesToStorage()) {
-        activeSampleCategory = 'সবগুলো';
-        renderSampleFilters();
-        renderSamplesGrid();
-        closeUploadSampleModal();
-      } else {
-        userSamples.shift();
-      }
-    }
-
-    function openManageSamplesModal() {
-      renderManageSamplesList();
-      const modal = document.getElementById('manageSamplesModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeManageSamplesModal() {
-      const modal = document.getElementById('manageSamplesModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function renderManageSamplesList() {
-      const container = document.getElementById('manageSamplesList');
-      if (userSamples.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-8 text-sm text-slate-500">
-            গ্যালারিতে এখনো কোনো ছবি যোগ করা হয়নি।
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = userSamples.map((item) => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-          <div class="flex items-center gap-3 min-w-0">
-            <img src="${item.image}" alt="${item.title}" class="w-14 h-14 rounded-xl object-cover bg-slate-200 shrink-0" />
-            <div class="min-w-0">
-              <h4 class="font-bold text-sm text-slate-900 truncate">${item.title}</h4>
-              <span class="text-xs text-cyan-700 font-semibold">${item.category}</span>
-            </div>
-          </div>
-          <button onclick="deleteSample('${item.id}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold shrink-0 transition cursor-pointer">
-            <i class="fa-solid fa-trash-can mr-1"></i>মুছুন
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function deleteSample(id) {
-      if (!confirm('আপনি কি এই স্যাম্পল ছবিটি গ্যালারি থেকে মুছে ফেলতে চান?')) return;
-      userSamples = userSamples.filter((item) => item.id !== id);
-      saveSamplesToStorage();
-      renderManageSamplesList();
-      renderSamplesGrid();
-    }
-
-    function exportSamplesBackup() {
-      if (userSamples.length === 0) {
-        alert('ব্যাকআপ করার মতো কোনো ছবি এখনো যুক্ত করা হয়নি।');
-        return;
-      }
-      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(userSamples, null, 2));
-      const a = document.createElement('a');
-      a.setAttribute('href', dataStr);
-      a.setAttribute('download', 'al-hera-printing-samples-backup.json');
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
-
     function openLightbox(id) {
-      const item = userSamples.find((s) => s.id === id);
+      const item = sampleGalleryItems.find((s) => s.id === id);
       if (!item) return;
 
       document.getElementById('lightboxImg').src = item.image;
@@ -1148,7 +890,6 @@
     document.getElementById('yearSpan').textContent = new Date().getFullYear();
     renderServiceFilters();
     renderServices();
-    loadUserSamples();
     renderSampleFilters();
     renderSamplesGrid();
   </script>
