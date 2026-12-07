@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আল-হেরা প্রিন্টিং প্রেস | আকরান বাজার, বিরুলিয়া, সাভার, ঢাকা</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Top Info Bar -->
+    <div class="bg-slate-900 text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 text-center sm:text-left">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-cyan-400"></i>
+                <span>আকরান বাজার, বিরুলিয়া, সাভার, ঢাকা</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5">
+                    <i class="fa-regular fa-clock text-amber-400"></i>
+                    <span>খোলা থাকে: সকাল ৯টা - রাত ১০টা</span>
+                </span>
+                <a href="tel:01645828084" class="hidden md:flex items-center gap-1.5 text-emerald-400 font-semibold hover:underline">
+                    <i class="fa-solid fa-phone"></i> 01645828084
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-cyan-500 via-pink-500 to-amber-500 p-0.5 shadow-md group-hover:scale-105 transition">
+                        <div class="w-full h-full bg-slate-900 rounded-[10px] flex items-center justify-center text-white font-bold text-lg sm:text-xl">
+                            <i class="fa-solid fa-print text-cyan-400"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight tracking-tight">
+                            আল-হেরা <span class="text-cyan-600">প্রিন্টিং প্রেস</span>
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-slate-500 font-medium">আধুনিক ডিজাইন ও মানসম্মত ছাপার বিশ্বস্ত প্রতিষ্ঠান</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 font-medium text-slate-700">
+                    <a href="#home" class="hover:text-cyan-600 transition">হোম</a>
+                    <a href="#services" class="hover:text-cyan-600 transition">আমাদের সেবাসমূহ</a>
+                    <a href="#gallery" class="hover:text-cyan-600 transition">কাজের স্যাম্পল</a>
+                    <a href="#features" class="hover:text-cyan-600 transition">কেন আমরাই সেরা</a>
+                    <a href="#contact" class="hover:text-cyan-600 transition">ঠিকানা ও যোগাযোগ</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="hidden sm:flex items-center gap-2.5">
+                    <a href="tel:01645828084" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100 transition flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-cyan-600"></i> কল করুন
+                    </a>
+                    <button onclick="openOrderModal('সাধারণ প্রিন্টিং অর্ডার')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-600/20 transition flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i> অর্ডার দিন
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="মেনু খুলুন">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2.5 shadow-lg">
+            <a href="#home" class="block py-2 px-3 rounded-lg font-medium text-slate-700 hover:bg-cyan-50 hover:text-cyan-700">হোম</a>
+            <a href="#services" class="block py-2 px-3 rounded-lg font-medium text-slate-700 hover:bg-cyan-50 hover:text-cyan-700">আমাদের সেবাসমূহ</a>
+            <a href="#gallery" class="block py-2 px-3 rounded-lg font-medium text-slate-700 hover:bg-cyan-50 hover:text-cyan-700">কাজের স্যাম্পল</a>
+            <a href="#features" class="block py-2 px-3 rounded-lg font-medium text-slate-700 hover:bg-cyan-50 hover:text-cyan-700">কেন আমরাই সেরা</a>
+            <a href="#contact" class="block py-2 px-3 rounded-lg font-medium text-slate-700 hover:bg-cyan-50 hover:text-cyan-700">ঠিকানা ও যোগাযোগ</a>
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <a href="tel:01645828084" class="py-2.5 px-3 rounded-xl bg-slate-900 text-white text-center font-semibold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone"></i> কল করুন
+                </a>
+                <button onclick="openOrderModal('সাধারণ প্রিন্টিং অর্ডার')" class="py-2.5 px-3 rounded-xl bg-emerald-600 text-white text-center font-semibold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp"></i> হোয়াটসঅ্যাপ
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 text-white py-14 sm:py-20 lg:py-24">
+        <!-- Decorative CMYK Glows -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -right-24 w-80 h-80 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 left-1/3 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-cyan-300 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>আকরান বাজার, বিরুলিয়া, সাভার, ঢাকা</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                        আপনার ব্যবসার সকল <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-pink-400 to-amber-300">ডিজাইন ও প্রিন্টিং</span> সমাধান এক ছাদের নিচে
+                    </h2>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        <strong>আল-হেরা প্রিন্টিং প্রেস</strong>-এ আমরা অত্যন্ত যত্নসহকারে ভিজিটিং কার্ড, ডিজিটাল ব্যানার, ফেস্টুন, পোস্টার, লিফলেট, ক্যাশ মেমো, স্টিকার, সিল এবং আকর্ষণীয় বিয়ের কার্ড ছাপাই। সঠিক সময়ে সেরা মানের প্রিন্টিং সেবার নিশ্চয়তা।
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <button onclick="openOrderModal('নতুন প্রিন্টিং অর্ডার')" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-base shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>হোয়াটসঅ্যাপে অর্ডার করুন</span>
+                        </button>
+                        <a href="tel:01645828084" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base transition flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-phone text-cyan-400"></i>
+                            <span>01645828084</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Info Badges -->
+                    <div class="pt-4 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg mx-auto lg:mx-0 border-t border-white/10">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-bold text-cyan-400">১০+</p>
+                            <p class="text-xs sm:text-sm text-slate-400">প্রিন্টিং সেবা</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-bold text-pink-400">১০০%</p>
+                            <p class="text-xs sm:text-sm text-slate-400">নিখুঁত ছাপার মান</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-bold text-amber-400">১৩ ঘণ্টা</p>
+                            <p class="text-xs sm:text-sm text-slate-400">দৈনিক খোলা থাকে</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-800/70 backdrop-blur-md border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-cyan-400 font-bold">দোকানের তথ্য</span>
+                                <h3 class="text-xl font-bold text-white mt-0.5">আল-হেরা প্রিন্টিং প্রেস</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold border border-emerald-500/30">
+                                প্রতিদিন খোলা
+                            </span>
+                        </div>
+
+                        <div class="space-y-4 text-sm sm:text-base">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="text-slate-400 text-xs">ঠিকানা</p>
+                                    <p class="font-medium text-white">আকরান বাজার, বিরুলিয়া, সাভার, ঢাকা</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-regular fa-clock"></i>
+                                </div>
+                                <div>
+                                    <p class="text-slate-400 text-xs">খোলা ও বন্ধের সময়</p>
+                                    <p class="font-medium text-white">সকাল ৯:০০ টা থেকে রাত ১০:০০ টা পর্যন্ত</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-slate-400 text-xs">মোবাইল ও হোয়াটসঅ্যাপ</p>
+                                    <div class="flex items-center gap-2">
+                                        <p class="font-bold text-white tracking-wide">01645828084</p>
+                                        <button onclick="copyPhoneNumber()" class="text-xs px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-cyan-300 transition">
+                                            কপি করুন
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <a href="#services" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold text-sm text-center block shadow-md transition">
+                                আমাদের সবগুলো সেবা দেখুন <i class="fa-solid fa-arrow-down ml-1.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Clean Original Icon Cards) -->
+    <section id="services" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-cyan-600 font-bold tracking-wider uppercase text-sm">আমাদের প্রিন্টিং সেবাসমূহ</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">আমরা যে সকল কাজ করে থাকি</h2>
+            <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                যেকোনো কাজের রেট জানতে বা অর্ডার করতে পছন্দের সার্ভিসের নিচে থাকা <strong>"অর্ডার করুন"</strong> বাটনে ক্লিক করে সরাসরি হোয়াটসঅ্যাপে মেসেজ পাঠান।
+            </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="filter-buttons">
+            <button onclick="filterServices('all', this)" class="filter-btn active px-4 py-2 rounded-full text-sm font-semibold bg-slate-900 text-white shadow-sm transition">
+                সবগুলো সেবা (১০)
+            </button>
+            <button onclick="filterServices('office', this)" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
+                অফিস ও ব্যবসা
+            </button>
+            <button onclick="filterServices('marketing', this)" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
+                প্রচারণা ও বিজ্ঞাপন
+            </button>
+            <button onclick="filterServices('event', this)" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
+                সামাজিক অনুষ্ঠান
+            </button>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="services-grid">
+            
+            <!-- 1. ভিজিটিং কার্ড -->
+            <div class="service-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="office">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-address-card"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">ভিজিটিং কার্ড (Visiting Card)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        ম্যাট লেমিনেশন, গ্লসি, স্পট ইউভি (Spot UV), রাউন্ড কাটিং ও প্রিমিয়াম আর্ট কার্ডে আধুনিক ডিজাইনের ভিজিটিং কার্ড প্রিন্ট।
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-md">ম্যাট / গ্লসি / স্পট</span>
+                    <button onclick="openOrderModal('ভিজিটিং কার্ড')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-cyan-600 text-white text-sm font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp"></i> অর্ডার করুন
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. পোস্টার -->
+            <div class="service-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="marketing">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">পোস্টার (Poster)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        যেকোনো সাইজের নির্বাচনী, সামাজিক, ব্যবসায়িক বা প্রতিষ্ঠানের প্রচারণামূলক এক কালার ও চার কালার ঝকঝকে পোস্টার প্রিন্টিং।
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-pink-700 bg-pink-50 px-2.5 py-1 rounded-md">সব সাইজ উপলব্ধ</span>
+                    <button onclick="openOrderModal('পোস্টার')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-pink-600 text-white text-sm font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp"></i> অর্ডার করুন
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. লিফলেট -->
+            <div class="service-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="marketing">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">লিফলেট ও হ্যান্ডবিল (Leaflet)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        আর্ট পেপার ও অফসেট পেপারে এক পৃষ্ঠা বা উভয় পৃষ্ঠায় আকর্ষণীয় ডিজাইনের প্রচারপত্র ও লিফলেট প্রিন্টিং।
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md">আর্ট ও অফসেট পেপার</span>
+                    <button onclick="openOrderModal('লিফলেট')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-amber-600 text-white text-sm font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp"></i> অর্ডার করুন
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. ডিজিটাল ব্যানার -->
+            <div class="service-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="marketing">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-panorama"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">ডিজিটাল ব্যানার (Digital Banner)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        দোকানের সাইনবোর্ড, অনুষ্ঠান বা বিজ্ঞাপনের জন্য উন্নতমানের চায়না পিভিসি ও প্যানা ফ্লেক্সে হাই-রেজোলিউশন ডিজিটাল ব্যানার প্রিন্ট।
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">পিভিসি ও প্যানা প্রিন্ট</span>
+                    <button onclick="openOrderModal('ডিজিটাল ব্যানার')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp"></i> অর্ডার করুন
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5. ফেস্টুন -->
+            <div class="service-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="marketing">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-flag"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">ফেস্টুন (Festoon)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        রাস্তার পাশে বা প্রতিষ্ঠানের সামনে ঝোলানোর জন্য টেকসই কাঠের ফ্রেম বা পাইপসহ আকর্ষণীয় ডিজাইনের ফেস্টুন তৈরি।
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">ফ্রেম ও ফিটিংসসহ</span>
+                    <button onclick="openOrderModal('ফেস্টুন')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white text-sm font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp"></i> অর্ডার করুন
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6. ব্রোশিউর -->
+            <div class="service-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="marketing">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">ব্রোশিউর (Brochure)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        স্কুল, কলেজ, হাসপাতাল, কোম্পানি বা পণ্যের বিস্তারিত পরিচিতি তুলে ধরতে ২-ভাঁজ বা ৩-ভাঁজের দৃষ্টিনন্দন ব্রোশিউর প্রিন্ট।
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-md">বাই-ফোল্ড ও ট্রাই-ফোল্ড</span>
+                    <button onclick="openOrderModal('ব্রোশিউর')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-purple-600 text-white text-sm font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp"></i> অর্ডার করুন
+                    </button>
+                </div>
+            </div>
+
+            <!-- 7. ক্যাশ মেমো ও প্যাড -->
+            <div class="service-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="office">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">ক্যাশ মেমো ও প্যাড (Cash Memo & Pad)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        দোকান ও অফিসের জন্য কার্বনলেস (NCR) বা সাধারণ কাগজে সিরিয়াল নম্বরসহ এক কালার ও মাল্টি কালার ক্যাশ মেমো, বিল বই এবং প্যাড।
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md">সিরিয়াল নম্বর ও বাইন্ডিং</span>
+                    <button onclick="openOrderModal('ক্যাশ মেমো ও প্যাড')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp"></i> অর্ডার করুন
+                    </button>
+                </div>
+            </div>
+
+            <!-- 8. স্টিকার -->
+            <div class="service-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="office">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">স্টিকার ও লেবেল (Sticker)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        যেকোনো পণ্যের প্যাকেট, বোতল বা বক্সের জন্য ওয়াটারপ্রুফ পিভিসি স্টিকার, পেপার স্টিকার ও ডাই-কাটিং লেবেল প্রিন্টিং।
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-orange-700 bg-orange-50 px-2.5 py-1 rounded-md">পিভিসি ও পেপার স্টিকার</span>
+                    <button onclick="openOrderModal('স্টিকার')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-orange-600 text-white text-sm font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp"></i> অর্ডার করুন
+                    </button>
+                </div>
+            </div>
+
+            <!-- 9. সিল -->
+            <div class="service-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="office">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-stamp"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">সিল (Auto & Rubber Seal)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        অফিস, ব্যাংক, স্কুল ও ব্যক্তিগত ব্যবহারের জন্য উন্নতমানের অটো ইনক সিল (Self-Ink), প্রি-ইনক সিল ও সাধারণ রাবার সিল তৈরি।
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md">জরুরি ডেলিভারি সুবিধা</span>
+                    <button onclick="openOrderModal('সিল')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-teal-600 text-white text-sm font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp"></i> অর্ডার করুন
+                    </button>
+                </div>
+            </div>
+
+            <!-- 10. বিয়ের কার্ড -->
+            <div class="service-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col sm:flex-row lg:col-span-3 justify-between items-start sm:items-center gap-6 bg-gradient-to-r from-rose-50/70 via-white to-amber-50/70" data-category="event">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl shrink-0">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </div>
+                    <div>
+                        <div class="inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold mb-1">বিশেষ কালেকশন</div>
+                        <h3 class="text-2xl font-bold text-slate-900">বিয়ের কার্ড ও দাওয়াত পত্র (Wedding & Invitation Card)</h3>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-2xl">
+                            বিয়ে, বৌভাত, আকিকা, সুন্নতে খতনা ও যেকোনো সামাজিক অনুষ্ঠানের জন্য রাজকীয়, আধুনিক ও ঐতিহ্যবাহী ডিজাইনের দেশি-বিদেশি কার্ডের বিশাল কালেকশন এবং নিখুঁত ছাপার কাজ।
+                        </p>
+                    </div>
+                </div>
+                <div class="w-full sm:w-auto shrink-0">
+                    <button onclick="openOrderModal('বিয়ের কার্ড')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md shadow-rose-600/20 transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> বিয়ের কার্ড অর্ডার করুন
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Custom Owner-Managed Work Samples Gallery Section -->
+    <section id="gallery" class="py-16 sm:py-24 bg-slate-100 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header & Owner Controls -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-pink-600 font-bold tracking-wider uppercase text-sm">আমাদের কাজের নমুনা</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-1">আমাদের কাজের স্যাম্পল / গ্যালারি</h2>
+                    <p class="text-slate-600 mt-2 text-base max-w-2xl">
+                        আল-হেরা প্রিন্টিং প্রেসে তৈরি কাজের আসল নমুনা দেখুন। আপনার পছন্দমতো নতুন কাজের ছবি যোগ করতে <strong>"ছবি যোগ করুন"</strong> বাটনে ক্লিক করুন।
+                    </p>
+                </div>
+
+                <!-- Owner Action Toolbar -->
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button onclick="openUploadModal()" class="px-5 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm shadow-md shadow-cyan-600/20 transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> ছবি যোগ করুন
+                    </button>
+                    <button id="manage-mode-btn" onclick="toggleManageMode()" class="px-4 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-sliders"></i> <span id="manage-mode-text">ম্যানেজ করুন</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hidden Admin Backup / Restore Bar (Visible when Manage Mode is ON) -->
+            <div id="manage-panel" class="hidden mb-8 p-4 sm:p-5 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm sm:text-base text-white">গ্যালারি ম্যানেজমেন্ট মোড চালু আছে</h4>
+                        <p class="text-xs text-slate-300">আপনি এখন যেকোনো ছবির ওপরের লাল ডিলিট বাটনে ক্লিক করে মুছে ফেলতে পারবেন বা ব্যাকআপ নিতে পারবেন।</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                    <button onclick="exportGalleryBackup()" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-cyan-300 transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> ব্যাকআপ সেভ করুন
+                    </button>
+                    <label class="flex-1 sm:flex-none cursor-pointer px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-emerald-300 transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-upload"></i> ব্যাকআপ রিস্টোর
+                        <input type="file" id="restore-backup-input" accept=".json" class="hidden" onchange="importGalleryBackup(event)">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Gallery Category Tabs -->
+            <div class="flex flex-wrap gap-2 mb-8" id="gallery-tabs">
+                <button onclick="filterGallery('সব কাজ', this)" class="gallery-tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-slate-900 text-white shadow-sm transition">
+                    সব কাজ (<span id="gallery-total-count">0</span>)
+                </button>
+                <button onclick="filterGallery('ভিজিটিং কার্ড', this)" class="gallery-tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+                    ভিজিটিং কার্ড
+                </button>
+                <button onclick="filterGallery('ব্যানার ও ফেস্টুন', this)" class="gallery-tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+                    ব্যানার ও ফেস্টুন
+                </button>
+                <button onclick="filterGallery('পোস্টার ও লিফলেট', this)" class="gallery-tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+                    পোস্টার ও লিফলেট
+                </button>
+                <button onclick="filterGallery('ক্যাশ মেমো ও প্যাড', this)" class="gallery-tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+                    ক্যাশ মেমো ও প্যাড
+                </button>
+                <button onclick="filterGallery('বিয়ের কার্ড ও অন্যান্য', this)" class="gallery-tab-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+                    বিয়ের কার্ড ও অন্যান্য
+                </button>
+            </div>
+
+            <!-- Dynamic Gallery Grid -->
+            <div id="custom-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Gallery cards will be rendered here via JavaScript -->
+            </div>
+
+            <!-- Empty State (Shown when no photos exist yet) -->
+            <div id="gallery-empty-state" class="bg-white rounded-3xl border-2 border-dashed border-slate-300 p-10 sm:p-14 text-center max-w-2xl mx-auto">
+                <div class="w-16 h-16 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa-regular fa-images"></i>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900">এখনো কোনো কাজের ছবি যোগ করা হয়নি</h3>
+                <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-md mx-auto">
+                    আপনার মোবাইল ফোন বা কম্পিউটার থেকে দোকানের ভিজিটিং কার্ড, ব্যানার, ক্যাশ মেমো বা বিয়ের কার্ডের আসল ছবি আপলোড করে গ্যালারি সাজান।
+                </p>
+                <button onclick="openUploadModal()" class="mt-6 px-6 py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm shadow-lg shadow-cyan-600/20 transition inline-flex items-center gap-2">
+                    <i class="fa-solid fa-camera"></i> প্রথম কাজের ছবি যোগ করুন
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="features" class="bg-slate-900 text-white py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-cyan-400 font-bold uppercase tracking-wider text-sm">আমাদের বৈশিষ্ট্য</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">কেন আল-হেরা প্রিন্টিং প্রেস বেছে নেবেন?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">আকর্ষণীয় গ্রাফিক ডিজাইন</h3>
+                    <p class="text-slate-400 text-sm">দক্ষ ডিজাইনার দ্বারা আপনার পছন্দমতো আধুনিক ও রুচিশীল ডিজাইন তৈরি করা হয়।</p>
+                </div>
+
+                <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-swatchbook"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">উন্নতমানের কাগজ ও কালি</h3>
+                    <p class="text-slate-400 text-sm">আমরা কখনোই কাগজ বা কালির মানে আপস করি না, ফলে প্রতিটি প্রিন্ট হয় দীর্ঘস্থায়ী ও ঝকঝকে।</p>
+                </div>
+
+                <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">সাশ্রয়ী ও ন্যায্য মূল্য</h3>
+                    <p class="text-slate-400 text-sm">আকরান বাজার ও সাভার এলাকার মধ্যে সবচেয়ে সাশ্রয়ী মূল্যে পাইকারি ও খুচরা প্রিন্টিং সুবিধা।</p>
+                </div>
+
+                <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">দ্রুততম ডেলিভারি</h3>
+                    <p class="text-slate-400 text-sm">জরুরি প্রয়োজনে স্বল্প সময়ের মধ্যে কাজ সম্পন্ন করে কাস্টমারের হাতে পৌঁছে দেওয়া হয়।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section id="contact" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- Contact Details Card -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+                <div>
+                    <span class="text-cyan-600 font-bold uppercase tracking-wider text-sm">যোগাযোগ করুন</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">সরাসরি দোকানে আসুন অথবা অনলাইনে অর্ডার দিন</h2>
+                    <p class="text-slate-600 text-sm mt-2">
+                        আপনার যেকোনো প্রিন্টিং কাজের বিবরণ ও ডিজাইন ফাইল আমাদের হোয়াটসঅ্যাপে পাঠিয়ে দিন।
+                    </p>
+
+                    <div class="mt-6 space-y-4">
+                        <!-- Address -->
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">দোকানের ঠিকানা</h4>
+                                <p class="text-slate-600 text-sm mt-0.5">আকরান বাজার, বিরুলিয়া, সাভার, ঢাকা</p>
+                            </div>
+                        </div>
+
+                        <!-- Hours -->
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                <i class="fa-regular fa-clock text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">খোলা ও বন্ধের সময়সূচি</h4>
+                                <p class="text-slate-600 text-sm mt-0.5">সকাল ৯:০০ টা থেকে রাত ১০:০০ টা পর্যন্ত</p>
+                            </div>
+                        </div>
+
+                        <!-- Phone & WhatsApp -->
+                        <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-slate-900 text-sm">মোবাইল ও হোয়াটসঅ্যাপ নম্বর</h4>
+                                <div class="flex items-center justify-between mt-1">
+                                    <a href="tel:01645828084" class="text-lg font-extrabold text-slate-900 hover:text-cyan-600">01645828084</a>
+                                    <button onclick="copyPhoneNumber()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+                                        <i class="fa-regular fa-copy mr-1"></i> কপি
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direct Action Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <a href="tel:01645828084" class="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm text-center transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> সরাসরি কল করুন
+                    </a>
+                    <a href="https://wa.me/8801645828084?text=আসসালামু%20আলাইকুম%2C%20আল-হেরা%20প্রিন্টিং%20প্রেস%20থেকে%20প্রিন্টিং%20কাজের%20ব্যাপারে%20জানতে%20চাই।" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm text-center transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i> হোয়াটসঅ্যাপ চ্যাট
+                    </a>
+                </div>
+            </div>
+
+            <!-- Google Map Embed -->
+            <div class="lg:col-span-7 bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm min-h-[340px] flex flex-col">
+                <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <div class="flex items-center gap-2 font-bold text-slate-800 text-sm">
+                        <i class="fa-solid fa-map-location-dot text-cyan-600"></i>
+                        <span>লোকেশন ম্যাপ: আকরান বাজার, বিরুলিয়া, সাভার</span>
+                    </div>
+                    <a href="https://maps.google.com/?q=Akran+Bazar,+Birulia,+Savar,+Dhaka" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-cyan-600 hover:underline">
+                        বড় ম্যাপে দেখুন <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                    </a>
+                </div>
+                <div class="flex-1 w-full h-full min-h-[300px]">
+                    <iframe 
+                        title="আল-হেরা প্রিন্টিং প্রেস লোকেশন"
+                        src="https://www.google.com/maps?q=Akran+Bazar,+Birulia,+Savar,+Dhaka&output=embed" 
+                        class="w-full h-full min-h-[320px] border-0" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <h3 class="text-white font-bold text-lg">আল-হেরা প্রিন্টিং প্রেস</h3>
+                <p class="text-xs text-slate-400 mt-1">আকরান বাজার, বিরুলিয়া, সাভার, ঢাকা | মোবাইল: 01645828084</p>
+            </div>
+            <p class="text-xs text-slate-500">
+                &copy; <span id="current-year"></span> আল-হেরা প্রিন্টিং প্রেস। সর্বস্বত্ব সংরক্ষিত।
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating Mobile WhatsApp & Call Bar -->
+    <div class="fixed bottom-4 right-4 z-30 flex flex-col gap-2.5 sm:hidden">
+        <a href="tel:01645828084" class="w-12 h-12 rounded-full bg-slate-900 text-white shadow-lg flex items-center justify-center border border-slate-700" aria-label="কল করুন">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <button onclick="openOrderModal('দ্রুত অর্ডার')" class="w-14 h-14 rounded-full bg-emerald-500 text-white shadow-xl shadow-emerald-500/30 flex items-center justify-center text-2xl" aria-label="হোয়াটসঅ্যাপ অর্ডার">
+            <i class="fa-brands fa-whatsapp"></i>
+        </button>
+    </div>
+
+    <!-- Toast Notification Box -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl border border-slate-700 text-sm font-medium flex items-center gap-2.5">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">কপি করা হয়েছে!</span>
+    </div>
+
+    <!-- WhatsApp Quick Order Modal -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeOrderModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" aria-label="বন্ধ করুন">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900">হোয়াটসঅ্যাপে অর্ডার করুন</h3>
+                    <p class="text-xs text-slate-500">আল-হেরা প্রিন্টিং প্রেস (01645828084)</p>
+                </div>
+            </div>
+
+            <form id="whatsapp-order-form" onsubmit="sendWhatsAppOrder(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">আপনার নাম *</label>
+                    <input type="text" id="customer-name" required placeholder="যেমন: মোঃ আব্দুর রহিম" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 outline-none text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">কাজের ধরন / সার্ভিস *</label>
+                    <select id="order-service" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 outline-none text-sm bg-white">
+                        <option value="ভিজিটিং কার্ড">ভিজিটিং কার্ড</option>
+                        <option value="পোস্টার">পোস্টার</option>
+                        <option value="লিফলেট">লিফলেট</option>
+                        <option value="ডিজিটাল ব্যানার">ডিজিটাল ব্যানার</option>
+                        <option value="ফেস্টুন">ফেস্টুন</option>
+                        <option value="ব্রোশিউর">ব্রোশিউর</option>
+                        <option value="ক্যাশ মেমো ও প্যাড">ক্যাশ মেমো ও প্যাড</option>
+                        <option value="স্টিকার">স্টিকার</option>
+                        <option value="সিল">সিল</option>
+                        <option value="বিয়ের কার্ড">বিয়ের কার্ড</option>
+                        <option value="অন্যান্য প্রিন্টিং কাজ">অন্যান্য প্রিন্টিং কাজ</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">পরিমাণ (কত পিস / কপি)</label>
+                    <input type="text" id="order-quantity" placeholder="যেমন: ৫০০ পিস / ১০ বই / ২টি ব্যানার" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 outline-none text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">বিস্তারিত তথ্য (সাইজ বা কাগজের ধরন)</label>
+                    <textarea id="order-details" rows="2" placeholder="যেমন: ম্যাট লেমিনেশন কার্ড লাগবে অথবা ডিজাইন করা আছে..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 outline-none text-sm"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>হোয়াটসঅ্যাপে মেসেজ পাঠান</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Owner Photo Upload Modal -->
+    <div id="upload-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeUploadModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" aria-label="বন্ধ করুন">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-2xl bg-cyan-100 text-cyan-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900">নতুন কাজের স্যাম্পল যোগ করুন</h3>
+                    <p class="text-xs text-slate-500">আপনার ফোন বা কম্পিউটার থেকে কাজের ছবি সিলেক্ট করুন</p>
+                </div>
+            </div>
+
+            <form id="sample-upload-form" onsubmit="handleSaveSamplePhoto(event)" class="space-y-4">
+                <!-- Image File Picker & Live Preview -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">কাজের ছবি নির্বাচন করুন *</label>
+                    <label for="sample-file-input" class="block cursor-pointer border-2 border-dashed border-cyan-300 hover:border-cyan-500 bg-cyan-50/40 rounded-2xl p-4 text-center transition">
+                        <div id="upload-preview-placeholder" class="py-4">
+                            <i class="fa-solid fa-camera text-3xl text-cyan-600 mb-2"></i>
+                            <p class="text-sm font-bold text-slate-800">ছবি তুলুন বা গ্যালারি থেকে বেছে নিন</p>
+                            <p class="text-xs text-slate-500 mt-0.5">JPG, PNG বা WEBP ফরম্যাট সমর্থিত</p>
+                        </div>
+                        <div id="upload-preview-container" class="hidden">
+                            <img id="upload-preview-img" src="" alt="প্রিভিউ" class="max-h-48 mx-auto rounded-xl object-contain shadow-sm">
+                            <p class="text-xs font-semibold text-cyan-700 mt-2">অন্য ছবি বদলাতে এখানে ক্লিক করুন</p>
+                        </div>
+                    </label>
+                    <input type="file" id="sample-file-input" accept="image/*" required class="hidden" onchange="previewSelectedImage(event)">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">কাজের শিরোনাম *</label>
+                    <input type="text" id="sample-title" required placeholder="যেমন: ম্যাট লেমিনেশন ভিজিটিং কার্ড / দোকানের ডিজিটাল ব্যানার" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 outline-none text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">ক্যাটাগরি নির্বাচন করুন *</label>
+                    <select id="sample-category" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 outline-none text-sm bg-white">
+                        <option value="ভিজিটিং কার্ড">ভিজিটিং কার্ড</option>
+                        <option value="ব্যানার ও ফেস্টুন">ব্যানার ও ফেস্টুন</option>
+                        <option value="পোস্টার ও লিফলেট">পোস্টার ও লিফলেট</option>
+                        <option value="ক্যাশ মেমো ও প্যাড">ক্যাশ মেমো ও প্যাড</option>
+                        <option value="বিয়ের কার্ড ও অন্যান্য">বিয়ের কার্ড ও অন্যান্য</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">কাগজ বা কাজের সংক্ষিপ্ত বিবরণ</label>
+                    <input type="text" id="sample-note" placeholder="যেমন: ৩০০ জিএসএম আর্ট কার্ড, উভয় পৃষ্ঠা প্রিন্ট" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 outline-none text-sm">
+                </div>
+
+                <button type="submit" id="save-sample-btn" class="w-full py-3.5 px-5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-base shadow-lg shadow-cyan-600/25 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-check"></i>
+                    <span>গ্যালারিতে সেভ করুন</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Full-Screen Lightbox Modal for Viewing Any Sample Photo -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-slate-950/80 hover:bg-rose-600 text-white flex items-center justify-center transition border border-slate-700" aria-label="বন্ধ করুন">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="bg-slate-950 flex items-center justify-center max-h-[65vh] overflow-hidden">
+                <img id="lightbox-img" src="" alt="স্যাম্পল প্রিভিউ" class="w-full h-full max-h-[65vh] object-contain">
+            </div>
+            <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900 text-white">
+                <div>
+                    <span id="lightbox-category" class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold mb-1"></span>
+                    <h3 id="lightbox-title" class="text-xl font-bold text-white"></h3>
+                    <p id="lightbox-desc" class="text-sm text-slate-300 mt-1"></p>
+                </div>
+                <button id="lightbox-order-btn" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> এই ডিজাইন অর্ডার করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Toast Helper
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            toastMsg.textContent = message;
+            toastIcon.className = isError
+                ? 'fa-solid fa-circle-exclamation text-rose-400'
+                : 'fa-solid fa-circle-check text-emerald-400';
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Service Category Filtering
+        function filterServices(category, clickedBtn) {
+            const cards = document.querySelectorAll('.service-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+
+            if (clickedBtn) {
+                clickedBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                clickedBtn.classList.add('bg-slate-900', 'text-white');
+            }
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // ==========================================
+        // Custom Owner Photo Gallery & LocalStorage
+        // ==========================================
+        const STORAGE_KEY = 'al_hera_printing_samples_v1';
+        let gallerySamples = [];
+        let currentGalleryFilter = 'সব কাজ';
+        let isManageMode = false;
+        let compressedBase64Temp = '';
+
+        // Load saved samples on startup
+        function loadGalleryFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                gallerySamples = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                console.error('Storage read error:', e);
+                gallerySamples = [];
+            }
+            renderGallery();
+        }
+
+        // Save samples array to LocalStorage
+        function saveGalleryToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(gallerySamples));
+                return true;
+            } catch (e) {
+                showToast('মেমোরি পূর্ণ হয়ে গেছে! পুরনো কিছু ছবি মুছে আবার চেষ্টা করুন।', true);
+                return false;
+            }
+        }
+
+        // Compress image via HTML5 Canvas so many photos fit cleanly in LocalStorage
+        function compressImageFile(file, maxWidth = 900, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        resolve(dataUrl);
+                    };
+                    img.onerror = reject;
+                    img.src = event.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Preview image when selected in Upload Modal
+        async function previewSelectedImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            try {
+                compressedBase64Temp = await compressImageFile(file);
+                document.getElementById('upload-preview-img').src = compressedBase64Temp;
+                document.getElementById('upload-preview-placeholder').classList.add('hidden');
+                document.getElementById('upload-preview-container').classList.remove('hidden');
+            } catch (err) {
+                showToast('ছবি প্রসেস করতে সমস্যা হয়েছে, অন্য ছবি চেষ্টা করুন।', true);
+            }
+        }
+
+        // Save new sample photo to gallery
+        function handleSaveSamplePhoto(event) {
+            event.preventDefault();
+            if (!compressedBase64Temp) {
+                showToast('দয়া করে একটি কাজের ছবি নির্বাচন করুন!', true);
+                return;
+            }
+
+            const title = document.getElementById('sample-title').value.trim();
+            const category = document.getElementById('sample-category').value;
+            const note = document.getElementById('sample-note').value.trim() || 'আল-হেরা প্রিন্টিং প্রেস স্যাম্পল';
+
+            const newItem = {
+                id: Date.now().toString(),
+                title: title,
+                category: category,
+                note: note,
+                image: compressedBase64Temp,
+                createdAt: new Date().toLocaleDateString('bn-BD')
+            };
+
+            gallerySamples.unshift(newItem);
+            if (saveGalleryToStorage()) {
+                renderGallery();
+                closeUploadModal();
+                showToast('নতুন কাজের ছবি সফলভাবে গ্যালারিতে যোগ হয়েছে!');
+            } else {
+                gallerySamples.shift();
+            }
+        }
+
+        // Delete a sample photo
+        function deleteSamplePhoto(id) {
+            gallerySamples = gallerySamples.filter(item => item.id !== id);
+            saveGalleryToStorage();
+            renderGallery();
+            showToast('ছবিটি গ্যালারি থেকে মুছে ফেলা হয়েছে।');
+        }
+
+        // Toggle Manage Mode (for deleting / backup)
+        function toggleManageMode() {
+            isManageMode = !isManageMode;
+            const managePanel = document.getElementById('manage-panel');
+            const manageBtn = document.getElementById('manage-mode-btn');
+            const manageText = document.getElementById('manage-mode-text');
+
+            if (isManageMode) {
+                managePanel.classList.remove('hidden');
+                manageBtn.classList.remove('bg-white', 'text-slate-700');
+                manageBtn.classList.add('bg-slate-900', 'text-white', 'border-slate-900');
+                manageText.textContent = 'ম্যানেজ বন্ধ করুন';
+            } else {
+                managePanel.classList.add('hidden');
+                manageBtn.classList.remove('bg-slate-900', 'text-white', 'border-slate-900');
+                manageBtn.classList.add('bg-white', 'text-slate-700');
+                manageText.textContent = 'ম্যানেজ করুন';
+            }
+            renderGallery();
+        }
+
+        // Filter Gallery by Category
+        function filterGallery(category, clickedBtn) {
+            currentGalleryFilter = category;
+            const buttons = document.querySelectorAll('.gallery-tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+
+            if (clickedBtn) {
+                clickedBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                clickedBtn.classList.add('bg-slate-900', 'text-white');
+            }
+            renderGallery();
+        }
+
+        // Render Gallery Cards
+        function renderGallery() {
+            const grid = document.getElementById('custom-gallery-grid');
+            const emptyState = document.getElementById('gallery-empty-state');
+            const totalBadge = document.getElementById('gallery-total-count');
+
+            totalBadge.textContent = gallerySamples.length;
+
+            const filtered = currentGalleryFilter === 'সব কাজ'
+                ? gallerySamples
+                : gallerySamples.filter(item => item.category === currentGalleryFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-slate-900">
+                            <img src="${item.image}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-pointer" onclick="openLightboxById('${item.id}')">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900/85 text-cyan-300 text-xs font-bold backdrop-blur-sm">
+                                ${escapeHtml(item.category)}
+                            </span>
+                            ${isManageMode ? `
+                                <button onclick="deleteSamplePhoto('${item.id}')" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-rose-600 hover:bg-rose-700 text-white shadow-lg flex items-center justify-center transition" title="ছবি মুছুন">
+                                    <i class="fa-solid fa-trash-can text-sm"></i>
+                                </button>
+                            ` : `
+                                <button onclick="openLightboxById('${item.id}')" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-slate-900 text-xs font-bold shadow-md transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-magnifying-glass-plus text-cyan-600"></i> বড় করে দেখুন
+                                </button>
+                            `}
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-slate-900">${escapeHtml(item.title)}</h3>
+                            <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-layer-group text-cyan-600"></i>
+                                ${escapeHtml(item.note)}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button onclick="openOrderModal('${escapeHtml(item.category)} - ${escapeHtml(item.title)}')" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-emerald-600 text-slate-800 hover:text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i> এই ডিজাইন অর্ডার করুন
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Export Backup JSON
+        function exportGalleryBackup() {
+            if (gallerySamples.length === 0) {
+                showToast('ব্যাকআপ নেওয়ার মতো কোনো ছবি গ্যালারিতে নেই।', true);
+                return;
+            }
+            const dataStr = JSON.stringify(gallerySamples, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'al-hera-printing-samples-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('গ্যালারির ব্যাকআপ ফাইল ডাউনলোড হয়েছে!');
+        }
+
+        // Import Backup JSON
+        function importGalleryBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        gallerySamples = imported;
+                        saveGalleryToStorage();
+                        renderGallery();
+                        showToast('ব্যাকআপ থেকে ছবিগুলো রিস্টোর করা হয়েছে!');
+                    } else {
+                        showToast('সঠিক ব্যাকআপ ফাইল নয়!', true);
+                    }
+                } catch (err) {
+                    showToast('ব্যাকআপ ফাইল পড়তে সমস্যা হয়েছে।', true);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // Upload Modal Controls
+        const uploadModal = document.getElementById('upload-modal');
+        function openUploadModal() {
+            compressedBase64Temp = '';
+            document.getElementById('sample-upload-form').reset();
+            document.getElementById('upload-preview-placeholder').classList.remove('hidden');
+            document.getElementById('upload-preview-container').classList.add('hidden');
+            uploadModal.classList.remove('hidden');
+        }
+
+        function closeUploadModal() {
+            uploadModal.classList.add('hidden');
+        }
+
+        uploadModal.addEventListener('click', (e) => {
+            if (e.target === uploadModal) closeUploadModal();
+        });
+
+        // Lightbox Controls
+        const lightboxModal = document.getElementById('lightbox-modal');
+        function openLightboxById(id) {
+            const item = gallerySamples.find(s => s.id === id);
+            if (!item) return;
+
+            document.getElementById('lightbox-img').src = item.image;
+            document.getElementById('lightbox-category').textContent = item.category;
+            document.getElementById('lightbox-title').textContent = item.title;
+            document.getElementById('lightbox-desc').textContent = item.note;
+            document.getElementById('lightbox-order-btn').onclick = function() {
+                closeLightbox();
+                openOrderModal(`${item.category} - ${item.title}`);
+            };
+            lightboxModal.classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            document.getElementById('lightbox-img').src = '';
+        }
+
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) closeLightbox();
+        });
+
+        // ==========================================
+        // Order Modal & WhatsApp Integration
+        // ==========================================
+        const orderModal = document.getElementById('order-modal');
+        const orderServiceSelect = document.getElementById('order-service');
+        const orderDetailsInput = document.getElementById('order-details');
+
+        function openOrderModal(serviceName) {
+            let matched = false;
+            for (let i = 0; i < orderServiceSelect.options.length; i++) {
+                if (serviceName.includes(orderServiceSelect.options[i].value)) {
+                    orderServiceSelect.selectedIndex = i;
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched) {
+                orderServiceSelect.value = 'অন্যান্য প্রিন্টিং কাজ';
+            }
+            if (serviceName && (!matched || serviceName.includes('-'))) {
+                orderDetailsInput.value = `পছন্দকৃত স্যাম্পল: ${serviceName}`;
+            } else {
+                orderDetailsInput.value = '';
+            }
+            orderModal.classList.remove('hidden');
+        }
+
+        function closeOrderModal() {
+            orderModal.classList.add('hidden');
+        }
+
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) closeOrderModal();
+        });
+
+        function sendWhatsAppOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById('customer-name').value.trim();
+            const service = document.getElementById('order-service').value;
+            const quantity = document.getElementById('order-quantity').value.trim() || 'উল্লেখ করা হয়নি';
+            const details = document.getElementById('order-details').value.trim() || 'নেই';
+
+            const message = `আসসালামু আলাইকুম, আমি *আল-হেরা প্রিন্টিং প্রেস* থেকে অর্ডার করতে চাই:\n\n` +
+                            `👤 *নাম:* ${name}\n` +
+                            `🖨️ *সার্ভিস:* ${service}\n` +
+                            `📦 *পরিমাণ:* ${quantity}\n` +
+                            `📝 *বিবরণ:* ${details}`;
+
+            const whatsappUrl = `https://wa.me/8801645828084?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            closeOrderModal();
+        }
+
+        // Copy Phone Number using execCommand fallback
+        function copyPhoneNumber() {
+            const phone = '01645828084';
+            const tempInput = document.createElement('input');
+            tempInput.value = phone;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('মোবাইল নম্বর 01645828084 কপি করা হয়েছে!');
+        }
+
+        // Initialize Gallery on Page Load
+        window.addEventListener('DOMContentLoaded', loadGalleryFromStorage);
+    </script>
+</body>
+</html>
