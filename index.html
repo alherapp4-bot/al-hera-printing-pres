@@ -84,19 +84,20 @@
       </a>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
-        <a href="#services" class="hover:text-cyan-600 transition">আমাদের সেবাসমূহ</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
+        <a href="#services" class="hover:text-cyan-600 transition">সেবাসমূহ</a>
+        <a href="#packages" class="hover:text-cyan-600 transition">কম্বো প্যাক</a>
         <a href="#samples" class="hover:text-cyan-600 transition">কাজের স্যাম্পল</a>
-        <a href="#why-us" class="hover:text-cyan-600 transition">কেন আমাদের বেছে নেবেন</a>
-        <a href="#contact" class="hover:text-cyan-600 transition">ঠিকানা ও সময়</a>
+        <a href="#faq" class="hover:text-cyan-600 transition">সাধারণ প্রশ্ন</a>
+        <a href="#contact" class="hover:text-cyan-600 transition">ঠিকানা</a>
       </nav>
 
       <!-- Action Buttons -->
-      <div class="flex items-center gap-2.5">
-        <a href="tel:01645828084" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
-          <i class="fa-solid fa-phone-volume text-cyan-600"></i>
-          <span>কল করুন</span>
-        </a>
+      <div class="flex items-center gap-2">
+        <button onclick="shareWebsite()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer" title="ওয়েবসাইট শেয়ার করুন">
+          <i class="fa-solid fa-share-nodes text-cyan-600"></i>
+          <span>শেয়ার</span>
+        </button>
         <button onclick="openOrderModal('সাধারণ অর্ডার')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-md shadow-emerald-600/20 transition cursor-pointer">
           <i class="fa-brands fa-whatsapp text-base"></i>
           <span>অর্ডার করুন</span>
@@ -264,8 +265,84 @@
     </div>
   </section>
 
+  <!-- Popular Combo Packages Section -->
+  <section id="packages" class="py-16 sm:py-20 bg-slate-50 border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-wide mb-3">
+          জনপ্রিয় কম্বো প্যাক
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
+          নতুন ব্যবসা ও প্রচারণার সহজ প্যাকেজ
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          দোকান, অফিস বা অনুষ্ঠানের প্রয়োজন অনুযায়ী সাজানো কম্বো প্যাকের বিস্তারিত ও রেট জানতে সরাসরি অর্ডার বাটনে ক্লিক করুন।
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-2xs hover:shadow-lg transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-cyan-50 text-cyan-700 text-xs font-bold mb-3">
+              শপ ও অফিস প্যাক
+            </span>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">ব্যবসায়িক স্টার্টার প্যাক</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mb-4">নতুন দোকান বা প্রতিষ্ঠানের দৈনন্দিন বিলিং ও পরিচয়ের জন্য আদর্শ কম্বো।</p>
+            <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i><span>ভিজিটিং কার্ড (ম্যাট বা গ্লসি)</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i><span>সিরিয়াল নম্বরসহ ক্যাশ মেমো / বিল বই</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i><span>অটো ইংক বা রাবার সিল</span></li>
+            </ul>
+          </div>
+          <button onclick="openOrderModal('ক্যাশ মেমো ও প্যাড (Cash Memo & Pad)', 'কম্বো প্যাক: ব্যবসায়িক স্টার্টার প্যাক (ভিজিটিং কার্ড + ক্যাশ মেমো + সিল)-এর রেট ও বিস্তারিত জানতে চাই।')" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer">
+            <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+            <span>প্যাকের তথ্য ও অর্ডার</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-cyan-500 shadow-md hover:shadow-xl transition flex flex-col justify-between relative">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-3">
+              সবচেয়ে জনপ্রিয়
+            </span>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">প্রচার ও বিজ্ঞাপন প্যাক</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mb-4">উদ্বোধন, অফার বা স্থানীয় প্রচারণার জন্য ব্যানার ও হ্যান্ডবিলের সমন্বয়।</p>
+            <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i><span>ডিজিটাল ব্যানার (পিভিসি / পান্না)</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i><span>লিফলেট / হ্যান্ডবিল বা পোস্টার</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i><span>প্রয়োজন অনুযায়ী ফ্রেম বা ফেস্টুন</span></li>
+            </ul>
+          </div>
+          <button onclick="openOrderModal('ডিজিটাল ব্যানার (Digital Banner)', 'কম্বো প্যাক: প্রচার ও বিজ্ঞাপন প্যাক (ব্যানার + লিফলেট/পোস্টার)-এর রেট ও বিস্তারিত জানতে চাই।')" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>প্যাকের তথ্য ও অর্ডার</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-2xs hover:shadow-lg transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold mb-3">
+              অনুষ্ঠান ও মাহফিল প্যাক
+            </span>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">ইভেন্ট ও মাহফিল প্যাক</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mb-4">ওয়াজ মাহফিল, সামাজিক অনুষ্ঠান বা বিয়ের আয়োজনের পূর্ণাঙ্গ প্রিন্ট প্যাক।</p>
+            <ul class="space-y-2.5 text-sm text-slate-700 mb-6">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i><span>মেইন ব্যানার ও স্টেজ ব্যানার</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i><span>পোস্টার বা দাওয়াত / বিয়ের কার্ড</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i><span>নির্ধারিত সময়ের মধ্যে প্রিন্ট ডেলিভারি</span></li>
+            </ul>
+          </div>
+          <button onclick="openOrderModal('পোস্টার (Poster)', 'কম্বো প্যাক: ইভেন্ট ও মাহফিল প্যাক (ব্যানার + পোস্টার/কার্ড)-এর রেট ও বিস্তারিত জানতে চাই।')" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer">
+            <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+            <span>প্যাকের তথ্য ও অর্ডার</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Customer View-Only Sample Gallery Section -->
-  <section id="samples" class="py-16 sm:py-20 bg-slate-50 border-y border-slate-200/70">
+  <section id="samples" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tracking-wide mb-3">
@@ -286,7 +363,7 @@
       <div id="samplesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
 
       <!-- Empty State (View-Only) -->
-      <div id="emptySamplesBox" class="hidden text-center py-14 px-6 rounded-3xl bg-white border border-slate-200">
+      <div id="emptySamplesBox" class="hidden text-center py-14 px-6 rounded-3xl bg-slate-50 border border-slate-200">
         <div class="w-16 h-16 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-2xl mx-auto mb-4">
           <i class="fa-regular fa-images"></i>
         </div>
@@ -303,7 +380,7 @@
   </section>
 
   <!-- Why Choose Us -->
-  <section id="why-us" class="py-16 sm:py-20 bg-white">
+  <section id="why-us" class="py-16 sm:py-20 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold tracking-wide mb-3">
@@ -318,7 +395,7 @@
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 shadow-2xs hover:shadow-md transition">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md transition">
           <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-palette"></i>
           </div>
@@ -326,7 +403,7 @@
           <p class="text-sm text-slate-600 leading-relaxed">আপনার ব্যবসা বা অনুষ্ঠানের ধরন অনুযায়ী দৃষ্টিনন্দন ও স্পষ্ট ডিজাইন তৈরি করা হয়।</p>
         </div>
 
-        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 shadow-2xs hover:shadow-md transition">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md transition">
           <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-award"></i>
           </div>
@@ -334,7 +411,7 @@
           <p class="text-sm text-slate-600 leading-relaxed">শার্প কালার, টেকসই কালি ও মানসম্মত কাগজ/ব্যানার ম্যাটেরিয়াল ব্যবহার করা হয়।</p>
         </div>
 
-        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 shadow-2xs hover:shadow-md transition">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md transition">
           <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-bolt"></i>
           </div>
@@ -342,12 +419,51 @@
           <p class="text-sm text-slate-600 leading-relaxed">নির্ধারিত সময়ের ভেতর কাজ বুঝিয়ে দেওয়ার চেষ্টা করি, যাতে আপনার কাজ আটকে না থাকে।</p>
         </div>
 
-        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 shadow-2xs hover:shadow-md transition">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md transition">
           <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-handshake-angle"></i>
           </div>
           <h3 class="font-bold text-lg text-slate-900 mb-1.5">সাশ্রয়ী ও স্বচ্ছ মূল্য</h3>
           <p class="text-sm text-slate-600 leading-relaxed">ছোট বা বড়—সব ধরনের অর্ডারেই যুক্তিসঙ্গত ও সাশ্রয়ী রেটে সেবা প্রদান করা হয়।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-cyan-100 text-cyan-800 text-xs font-bold tracking-wide mb-3">
+          সাধারণ জিজ্ঞাসা
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+          কাস্টমারদের সাধারণ প্রশ্নোত্তর
+        </h2>
+        <p class="text-slate-600 text-sm">
+          অর্ডার করার আগে আপনার মনে আসতে পারে এমন কিছু সাধারণ প্রশ্নের উত্তর নিচে দেওয়া হলো।
+        </p>
+      </div>
+
+      <div class="space-y-3.5">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">১. আমার কোনো রেডি ডিজাইন না থাকলে কি নতুন করে ডিজাইন করে দেবেন?</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">হ্যাঁ, আপনার তথ্য, লোগো বা প্রয়োজন অনুযায়ী আমাদের পক্ষ থেকে নতুন ডিজাইন তৈরি করে প্রিন্ট করা হয়।</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">২. অর্ডার দিতে বা কাজের তথ্য পাঠাতে কীভাবে যোগাযোগ করব?</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">ওয়েবসাইটের যেকোনো <strong>"অর্ডার করুন"</strong> বাটনে ক্লিক করে সরাসরি আমাদের <strong>01645828084</strong> WhatsApp নম্বরে তথ্য ও ফাইল পাঠাতে পারেন অথবা সরাসরি কল করতে পারেন।</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">৩. কাজ সম্পন্ন হতে সাধারণত কতদিন সময় লাগে?</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">কাজের ধরন ও পরিমাণের ওপর সময় নির্ভর করে। সাধারণ ব্যানার বা সিল দ্রুত এবং কার্ড, পোস্টার বা ক্যাশ মেমোর কাজ ডিজাইন চূড়ান্ত হওয়ার পর নির্ধারিত সময়ে সম্পন্ন করা হয়।</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">৪. দোকান কোন দিন ও কয়টা পর্যন্ত খোলা থাকে?</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">আমাদের দোকান আকরান বাজার, বিরুলিয়া, সাভারে প্রতিদিন <strong>সকাল ৯:০০ টা থেকে রাত ১০:০০ টা</strong> পর্যন্ত খোলা থাকে।</p>
         </div>
       </div>
     </div>
@@ -390,6 +506,10 @@
               <div>
                 <h4 class="text-sm font-semibold text-slate-400">দোকানের ঠিকানা</h4>
                 <p class="text-base font-bold text-white mt-0.5">আকরান বাজার, বিরুলিয়া, সাভার, ঢাকা</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Akran+Bazar,+Birulia,+Savar,+Dhaka" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-cyan-300 hover:text-cyan-200 mt-1">
+                  <span>Google Maps-এ ডিরেকশন দেখুন</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
               </div>
             </div>
 
@@ -484,24 +604,37 @@
         <span>সরাসরি WhatsApp অর্ডার</span>
       </div>
       <h3 class="text-xl font-extrabold text-slate-900 mb-1">অর্ডারের তথ্য পাঠান</h3>
-      <p class="text-xs text-slate-500 mb-5">ফর্ম পূরণ করলে মেসেজটি সরাসরি <strong>01645828084</strong> নম্বরের WhatsApp-এ চলে যাবে।</p>
+      <p class="text-xs text-slate-500 mb-5">ফর্ম পূরণ করলে মেসেজটি সরাসরি <strong>01645828084</strong> নম্বরের WhatsApp-এ চলে যাবে (ফাইল থাকলে WhatsApp-এ যুক্ত করতে পারবেন)।</p>
 
-      <form id="orderForm" onsubmit="submitWhatsAppOrder(event)" class="space-y-4">
+      <form id="orderForm" onsubmit="submitWhatsAppOrder(event)" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">সেবার ধরন</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">সেবার ধরন</label>
           <select id="serviceSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-800 focus:outline-none focus:border-cyan-500"></select>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">আপনার নাম</label>
-          <input type="text" id="customerName" required placeholder="যেমন: মো. করিম" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cyan-500" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">আপনার নাম</label>
+            <input type="text" id="customerName" required placeholder="যেমন: মো. করিম" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cyan-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">কাগজ / ফিনিশিং</label>
+            <select id="finishType" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-800 focus:outline-none focus:border-cyan-500">
+              <option value="">নির্বাচন করুন (ঐচ্ছিক)</option>
+              <option value="ম্যাট / গ্লসি / স্পট ইউভি">ম্যাট / গ্লসি / স্পট ইউভি</option>
+              <option value="পিভিসি / পান্না ব্যানার">পিভিসি / পান্না ব্যানার</option>
+              <option value="আর্ট / অফসেট পেপার">আর্ট / অফসেট পেপার</option>
+              <option value="ক্যাশ মেমো / কার্বনলেস">ক্যাশ মেমো / কার্বনলেস</option>
+              <option value="অটো / রাবার সিল">অটো / রাবার সিল</option>
+            </select>
+          </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">পরিমাণ / সাইজ (ঐচ্ছিক)</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">পরিমাণ / সাইজ (ঐচ্ছিক)</label>
           <input type="text" id="orderQty" placeholder="যেমন: ১০০০ পিস বা ৬ ফিট × ৩ ফিট" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cyan-500" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">কাজের বিস্তারিত বিবরণ</label>
-          <textarea id="orderNote" rows="3" placeholder="ডিজাইন, কাগজ বা প্রিন্ট সম্পর্কে যা জানাতে চান..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cyan-500"></textarea>
+          <label class="block text-xs font-bold text-slate-700 mb-1">কাজের বিস্তারিত বিবরণ</label>
+          <textarea id="orderNote" rows="3" placeholder="ডিজাইন, লেখা বা প্রিন্ট সম্পর্কে যা জানাতে চান..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cyan-500"></textarea>
         </div>
         <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition cursor-pointer">
           <i class="fa-brands fa-whatsapp text-lg"></i>
@@ -919,12 +1052,14 @@
       event.preventDefault();
       const service = document.getElementById('serviceSelect').value;
       const name = document.getElementById('customerName').value.trim();
+      const finish = document.getElementById('finishType').value;
       const qty = document.getElementById('orderQty').value.trim();
       const note = document.getElementById('orderNote').value.trim();
 
       let message = `আসসালামুআলাইকুম, আল-হেরা প্রিন্টিং প্রেস (আকরান বাজার, সাভার)।\n\n`;
       message += `• সেবার ধরন: ${service}\n`;
       message += `• নাম: ${name}\n`;
+      if (finish) message += `• কাগজ/ফিনিশিং: ${finish}\n`;
       if (qty) message += `• পরিমাণ/সাইজ: ${qty}\n`;
       if (note) message += `• বিবরণ: ${note}\n`;
 
@@ -946,6 +1081,20 @@
         copyText.textContent = 'কপি';
         copyIcon.className = 'fa-regular fa-copy mr-1';
       }, 2000);
+    }
+
+    function shareWebsite() {
+      const shareData = {
+        title: 'আল-হেরা প্রিন্টিং প্রেস',
+        text: 'আল-হেরা প্রিন্টিং প্রেস — আকরান বাজার, বিরুলিয়া, সাভার, ঢাকা। ভিজিটিং কার্ড, ব্যানার, পোস্টার, ক্যাশ মেমো, সিল ও বিয়ের কার্ডের নির্ভরযোগ্য প্রিন্টিং সেবা।',
+        url: window.location.href
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(shareData.text + ' ' + shareData.url)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
     }
 
     document.getElementById('yearSpan').textContent = new Date().getFullYear();
