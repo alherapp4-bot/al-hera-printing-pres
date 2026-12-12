@@ -365,7 +365,7 @@
     </div>
   </section>
 
-  <!-- Owner-Controlled Sample Gallery Section -->
+  <!-- Customer-Viewable Sample Gallery Section -->
   <section id="samples" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-10 reveal-item">
@@ -383,67 +383,6 @@
       <!-- Category Filter Tabs -->
       <div id="sampleFilterBar" class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-3 mb-8 reveal-item"></div>
 
-      <!-- Owner-Only Management Panel (Hidden until Owner Logs In) -->
-      <div id="ownerPanel" class="hidden mb-10 bg-slate-900 text-white rounded-3xl p-6 sm:p-7 border border-slate-800 shadow-2xl">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-800">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-lg">
-              <i class="fa-solid fa-user-shield"></i>
-            </div>
-            <div>
-              <h3 class="text-lg font-extrabold text-white">মালিক ছবি ম্যানেজমেন্ট প্যানেল</h3>
-              <p class="text-xs text-slate-400">শুধুমাত্র আপনি এখান থেকে নতুন ছবি যোগ বা ডিলিট করতে পারবেন</p>
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="restoreDefaultSamples()" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 text-xs font-bold border border-cyan-400/30 transition cursor-pointer">
-              <i class="fa-solid fa-rotate-left mr-1"></i>সব ডিফল্ট ছবি ফেরান
-            </button>
-            <button onclick="logoutOwner()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition cursor-pointer">
-              <i class="fa-solid fa-right-from-bracket mr-1"></i>লগআউট
-            </button>
-          </div>
-        </div>
-
-        <form id="ownerAddSampleForm" onsubmit="handleOwnerAddSample(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
-          <div class="lg:col-span-3">
-            <label class="block text-xs font-bold text-slate-300 mb-1.5">কাজের শিরোনাম *</label>
-            <input type="text" id="ownerSampleTitle" required placeholder="যেমন: ওয়াজ মাহফিল পোস্টার" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-400" />
-          </div>
-
-          <div class="lg:col-span-3">
-            <label class="block text-xs font-bold text-slate-300 mb-1.5">ক্যাটাগরি *</label>
-            <select id="ownerSampleCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:border-cyan-400">
-              <option value="মাহফিল ও মাদরাসা">মাহফিল ও মাদরাসা</option>
-              <option value="বিজয় দিবস ও শুভেচ্ছা">বিজয় দিবস ও শুভেচ্ছা</option>
-              <option value="নির্বাচন ও প্রচারণা">নির্বাচন ও প্রচারণা</option>
-              <option value="ব্যানার ও ফেস্টুন">ব্যানার ও ফেস্টুন</option>
-              <option value="ভিজিটিং কার্ড">ভিজিটিং কার্ড</option>
-              <option value="পোস্টার ও লিফলেট">পোস্টার ও লিফলেট</option>
-              <option value="ক্যাশ মেমো ও সিল">ক্যাশ মেমো ও সিল</option>
-              <option value="বিয়ের কার্ড">বিয়ের কার্ড</option>
-            </select>
-          </div>
-
-          <div class="lg:col-span-3">
-            <label class="block text-xs font-bold text-slate-300 mb-1.5">ছবি নির্বাচন করুন *</label>
-            <input type="file" id="ownerSampleFile" accept="image/*" required class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-cyan-500 file:text-slate-950 file:font-bold hover:file:bg-cyan-400 cursor-pointer" />
-          </div>
-
-          <div class="lg:col-span-3">
-            <label class="block text-xs font-bold text-slate-300 mb-1.5">সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)</label>
-            <input type="text" id="ownerSampleDesc" placeholder="সাইজ বা কাজের বিবরণ" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyan-400" />
-          </div>
-
-          <div class="md:col-span-2 lg:col-span-12 flex justify-end pt-1">
-            <button id="ownerAddSubmitBtn" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition cursor-pointer">
-              <i class="fa-solid fa-plus"></i>
-              <span>গ্যালারিতে ছবি যোগ করুন</span>
-            </button>
-          </div>
-        </form>
-      </div>
-
       <!-- Samples Grid -->
       <div id="samplesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
 
@@ -459,15 +398,6 @@
         <button onclick="openOrderModal('সাধারণ অর্ডার', 'কাজের স্যাম্পল দেখতে চাই')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition cursor-pointer">
           <i class="fa-brands fa-whatsapp text-base"></i>
           <span>WhatsApp-এ যোগাযোগ করুন</span>
-        </button>
-      </div>
-
-      <!-- Owner Access Trigger Bar -->
-      <div class="mt-10 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <span><i class="fa-solid fa-shield-halved text-emerald-600 mr-1.5"></i>কাস্টমাররা ছবি যোগ বা ডিলিট করতে পারবেন না; শুধু দেখতে ও অর্ডার করতে পারবেন।</span>
-        <button id="ownerLoginTriggerBtn" onclick="openOwnerLoginModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition cursor-pointer">
-          <i class="fa-solid fa-lock text-slate-600"></i>
-          <span>মালিক প্যানেল (ছবি যোগ/ডিলিট)</span>
         </button>
       </div>
     </div>
@@ -790,32 +720,6 @@
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
-  <!-- Owner Login Modal -->
-  <div id="ownerLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 relative">
-      <button onclick="closeOwnerLoginModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center absolute top-5 right-5 transition cursor-pointer" aria-label="বন্ধ করুন">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <div class="w-12 h-12 rounded-2xl bg-slate-900 text-cyan-400 flex items-center justify-center text-xl mb-3">
-        <i class="fa-solid fa-key"></i>
-      </div>
-      <h3 class="text-xl font-extrabold text-slate-900 mb-1">মালিক লগইন</h3>
-      <p class="text-xs text-slate-500 mb-4">শুধুমাত্র দোকানের মালিক ছবি যোগ বা ডিলিট করতে পারবেন। আপনার অ্যাডমিন পিন দিন।</p>
-
-      <form onsubmit="handleOwnerLogin(event)" class="space-y-3.5">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">অ্যাডমিন পিন / পাসওয়ার্ড</label>
-          <input type="password" id="ownerPinInput" required placeholder="পিন লিখুন (ডিফল্ট: 2026)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-cyan-500" />
-          <p id="ownerPinError" class="hidden text-xs text-rose-600 font-semibold mt-1">ভুল পিন! আবার চেষ্টা করুন।</p>
-        </div>
-        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer">
-          লগইন করুন
-        </button>
-      </form>
-    </div>
-  </div>
-
   <!-- Order Modal -->
   <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100 relative">
@@ -893,10 +797,6 @@
 
   <script>
     const WHATSAPP_NUMBER = '8801645828084';
-    const OWNER_PIN = '2026';
-    const OWNER_SESSION_KEY = 'alhera_owner_logged_in_v3';
-    const OWNER_SAMPLES_KEY = 'alhera_owner_custom_samples_v3';
-    const DELETED_DEFAULTS_KEY = 'alhera_deleted_default_samples_v3';
 
     const servicesData = [
       {
@@ -998,298 +898,161 @@
       'সামাজিক অনুষ্ঠান'
     ];
 
-    const defaultSamples = [
+    const sampleItems = [
       {
-        id: 'def-1',
+        id: 'smp-1',
+        title: 'দেউন বাগে জান্নাত কেন্দ্রীয় জামে মসজিদ ২য় বার্ষিক ওয়াজ মাহফিল',
+        category: 'মাহফিল ও মাদরাসা',
+        desc: 'দেউন, বিরুলিয়া, সাভার, ঢাকা • ২০ নভেম্বর ২০২৬',
+        image: './sample-1.jpg'
+      },
+      {
+        id: 'smp-2',
+        title: 'ভাই ভাই জেনারেল স্টোর ব্যানার ডিজাইন',
+        category: 'ব্যানার ও ফেস্টুন',
+        desc: 'আকরান বাজার সাদুল্লাহপুর রোড, বিরুলিয়া, সাভার, ঢাকা',
+        image: './sample-2.jpg'
+      },
+      {
+        id: 'smp-3',
+        title: 'ভূঁইয়া দারুল উলূম কাকাবো মাদরাসা ভর্তি চলছে (সবুজ)',
+        category: 'মাহফিল ও মাদরাসা',
+        desc: 'কাকাবো, বিরুলিয়া, সাভার, ঢাকা • ২০২৭ শিক্ষাবর্ষ',
+        image: './sample-3.jpg'
+      },
+      {
+        id: 'smp-4',
+        title: 'ভূঁইয়া দারুল উলূম কাকাবো মাদরাসা ভর্তি চলছে (নীল)',
+        category: 'মাহফিল ও মাদরাসা',
+        desc: 'কাকাবো, বিরুলিয়া, সাভার, ঢাকা • ২০২৭ শিক্ষাবর্ষ',
+        image: './sample-4.jpg'
+      },
+      {
+        id: 'smp-5',
+        title: 'মাদরাসা মুআয ইবনে জাবাল রাযি. ভর্তি চলছে ডিজাইন',
+        category: 'মাহফিল ও মাদরাসা',
+        desc: 'খেয়াঘাট, কাকাবো, বিরুলিয়া, সাভার, ঢাকা',
+        image: './sample-5.jpg'
+      },
+      {
+        id: 'smp-6',
+        title: 'বিরুলিয়া উলামা ও ইমাম পরিষদ ওয়াজ মাহফিল গেট ডিজাইন',
+        category: 'মাহফিল ও মাদরাসা',
+        desc: 'আকরান উচ্চ বিদ্যালয় ও কলেজ মাঠ, বিরুলিয়া, সাভার, ঢাকা',
+        image: './sample-6.jpg'
+      },
+      {
+        id: 'smp-7',
+        title: 'বিরুলিয়া উলামা ও ইমাম পরিষদ ওয়াজ মাহফিল ব্যানার',
+        category: 'ব্যানার ও ফেস্টুন',
+        desc: 'আকরান উচ্চ বিদ্যালয় ও কলেজ মাঠ, বিরুলিয়া, সাভার, ঢাকা',
+        image: './sample-7.jpg'
+      },
+      {
+        id: 'smp-8',
+        title: 'বিরুলিয়া উলামা ও ইমাম পরিষদ ওয়াজ মাহফিল ফ্লেক্স',
+        category: 'ব্যানার ও ফেস্টুন',
+        desc: 'আকরান উচ্চ বিদ্যালয় ও কলেজ মাঠ, বিরুলিয়া, সাভার, ঢাকা',
+        image: './sample-8.jpg'
+      },
+      {
+        id: 'smp-9',
+        title: 'মারকাযুল কোরআন ওয়াস সুন্নাহ মাদরাসা ভর্তি উৎসব ২০২৭',
+        category: 'মাহফিল ও মাদরাসা',
+        desc: 'মারকায কমপ্লেক্স, খেয়াঘাট, বিরুলিয়া, সাভার, ঢাকা',
+        image: './sample-9.jpg'
+      },
+      {
+        id: 'smp-10',
         title: 'বিরুলিয়া উলামা ও ইমাম পরিষদ ওয়াজ মাহফিল পোস্টার',
+        category: 'পোস্টার ও লিফলেট',
+        desc: 'আকরান উচ্চ বিদ্যালয় ও কলেজ মাঠ, বিরুলিয়া, সাভার, ঢাকা',
+        image: './sample-10.jpg'
+      },
+      {
+        id: 'smp-11',
+        title: 'মাদরাসাতুল ইতকান আল ইসলামিয়া ঢাকা ৬ষ্ঠ বার্ষিক ওয়াজ মাহফিল',
         category: 'মাহফিল ও মাদরাসা',
-        desc: 'আকরান উচ্চ বিদ্যালয় ও কলেজ মাঠ, বিরুলিয়া, সাভারের বার্ষিক ওয়াজ মাহফিল পোস্টার',
-        image: './Poster%20%E0%A7%A8%E0%A7%A6+%E0%A7%A9%E0%A7%A6-%20%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AC%20F.jpg',
-        isDefault: true
+        desc: 'খাইরুল ভাই এর দোকান সংলগ্ন মাঠ, আকরান, বিরুলিয়া, সাভার, ঢাকা',
+        image: './sample-11.jpg'
       },
       {
-        id: 'def-2',
-        title: '১৬ই ডিসেম্বর মহান বিজয় দিবস শ্রদ্ধাঞ্জলি ডিজাইন',
-        category: 'বিজয় দিবস ও শুভেচ্ছা',
-        desc: 'মহান বিজয় দিবসের শ্রদ্ধাঞ্জলি পোস্টার ও শুভেচ্ছা ডিজাইন',
-        image: './image_e9983e.jpg',
-        isDefault: true
+        id: 'smp-12',
+        title: 'কাকাবো যুবসমাজ ও এলাকাবাসী ২য় বার্ষিক ওয়াজ মাহফিল',
+        category: 'মাহফিল ও মাদরাসা',
+        desc: 'কাকাবো স্কুল মাঠ, বিরুলিয়া, সাভার, ঢাকা • ১৪ ডিসেম্বর ২০২৬',
+        image: './sample-12.jpg'
       },
       {
-        id: 'def-3',
-        title: '১৬ই ডিসেম্বর বিজয় দিবস শ্রদ্ধাঞ্জলি পোস্টার',
-        category: 'বিজয় দিবস ও শুভেচ্ছা',
-        desc: 'সকল বীর শহিদের প্রতি শ্রদ্ধাঞ্জলি জানিয়ে বিজয় দিবসের ডিজাইন',
-        image: './image_e99bc0.jpg',
-        isDefault: true
+        id: 'smp-13',
+        title: 'মিরপুর স্যানিটারী এন্ড ডোর হাউজ ক্যাশ মেমো / চালান',
+        category: 'ক্যাশ মেমো ও সিল',
+        desc: 'আলী মোল্লা সুপার মার্কেট, আকরান বাজার, বিরুলিয়া, সাভার, ঢাকা',
+        image: './sample-13.jpg'
       },
       {
-        id: 'def-4',
-        title: 'মহান বিজয় দিবস ১৯৭১ শ্রদ্ধাঞ্জলি পোস্টার',
-        category: 'বিজয় দিবস ও শুভেচ্ছা',
-        desc: 'বিরুলিয়া-৭ নং ওয়ার্ডের বিজয়ের শুভেচ্ছা ও শ্রদ্ধাঞ্জলি ডিজাইন',
-        image: './image_e99bfa.png',
-        isDefault: true
+        id: 'smp-14',
+        title: 'বেগম খালেদা জিয়া’র ১ম মৃত্যু বার্ষিকীতে বিনম্র শ্রদ্ধা',
+        category: 'পোস্টার ও লিফলেট',
+        desc: 'স্মরণ ও শ্রদ্ধা ডিজাইন • ৩০ ডিসেম্বর ২০২৬',
+        image: './sample-14.jpg'
       },
       {
-        id: 'def-5',
-        title: '৭নং বিরুলিয়া ইউনিয়ন পরিষদ নির্বাচন মেম্বার প্রার্থী পোস্টার',
-        category: 'নির্বাচন ও প্রচারণা',
-        desc: '৮নং ওয়ার্ডের মেম্বার পদপ্রার্থী মো: ইকবাল দেওয়ানের বিজয় দিবসের শুভেচ্ছা পোস্টার',
-        image: './image_e99ee5.jpg',
-        isDefault: true
+        id: 'smp-15',
+        title: 'চারাবাগ কুমকুমারী পোষাক শিল্প শ্রমিক ও এলাকাবাসী ১৩তম ওয়াজ মাহফিল',
+        category: 'মাহফিল ও মাদরাসা',
+        desc: 'মৃধাবাড়ী, কুমকুমারী, আশুলিয়া, সাভার, ঢাকা',
+        image: './sample-15.jpg'
       },
       {
-        id: 'def-6',
-        title: 'বিরুলিয়া ইউনিয়ন বিএনপি ও অঙ্গ সংগঠন বিজয় ব্যানার',
+        id: 'smp-16',
+        title: 'বাংলাদেশ খেলাফত মজলিস সদস্য সংগ্রহ চলছে ডিজাইন',
+        category: 'পোস্টার ও লিফলেট',
+        desc: 'তুরাগ থানা, ঢাকা মহানগর উত্তর',
+        image: './sample-16.jpg'
+      },
+      {
+        id: 'smp-17',
+        title: 'ডাঃ দেওয়ান মোঃ সালাউদ্দিন বাবু শুভেচ্ছা স্বাগতম ব্যানার',
         category: 'ব্যানার ও ফেস্টুন',
-        desc: 'মহান বিজয় দিবসের শ্রদ্ধাঞ্জলি ব্যানার ডিজাইন',
-        image: './image_e99f5e.jpg',
-        isDefault: true
+        desc: 'সৌজন্যে: বিরুলিয়া ইউনিয়ন কৃষক দল',
+        image: './sample-17.jpg'
       },
       {
-        id: 'def-7',
-        title: 'বিরুলিয়া ইউনিয়ন বিজয় দিবস শ্রদ্ধাঞ্জলি ব্যানার',
-        category: 'ব্যানার ও ফেস্টুন',
-        desc: 'বিশেষ অনুষ্ঠানের ওয়াইড বিজয় দিবস ব্যানার প্রিন্ট',
-        image: './image_e99f9c.jpg',
-        isDefault: true
-      },
-      {
-        id: 'def-8',
-        title: 'মহান বিজয় দিবস শুভেচ্ছা ও প্রচার পোস্টার',
-        category: 'নির্বাচন ও প্রচারণা',
-        desc: 'ঢাকা জেলা উত্তর ছাত্রদল ও বিরুলিয়া ইউনিয়ন সংশ্লিষ্ট বিজয় দিবসের পোস্টার',
-        image: './image_e9a2a8.jpg',
-        isDefault: true
-      },
-      {
-        id: 'def-9',
-        title: 'হযরত আবু বকর সিদ্দিক (রা:) ইসলামিয়া মাদরাসা মাহফিল পোস্টার',
+        id: 'smp-18',
+        title: 'চারাবাগ কুমকুমারী ওয়াজ মাহফিল ডিজাইন',
         category: 'মাহফিল ও মাদরাসা',
-        desc: 'দোসাইদ, আশুলিয়া, ঢাকার ৩য় বার্ষিক ওয়াজ মাহফিল পোস্টার',
-        image: './image_e9a3bc.jpg',
-        isDefault: true
+        desc: 'কুমকুমারী, আশুলিয়া, সাভার, ঢাকা • ১১ ডিসেম্বর ২০২৬',
+        image: './sample-18.jpg'
       },
       {
-        id: 'def-10',
-        title: 'মাদরাসা মুআয ইবনে জাবাল রাযি. ভর্তি চলছে পোস্টার',
-        category: 'মাহফিল ও মাদরাসা',
-        desc: 'খেয়াঘাট, কাকাবো, বিরুলিয়া, সাভারের মাদরাসার ভর্তি বিজ্ঞপ্তি পোস্টার',
-        image: './image_e9a688.jpg',
-        isDefault: true
+        id: 'smp-19',
+        title: 'বিরুলিয়া ইউনিয়ন পরিষদ নির্বাচন ৭, ৮ ও ৯নং ওয়ার্ড মেম্বার পদপ্রার্থী',
+        category: 'পোস্টার ও লিফলেট',
+        desc: 'মোসাঃ রোজিনা দেওয়ান • সংরক্ষিত মহিলা আসন',
+        image: './sample-19.jpg'
+      },
+      {
+        id: 'smp-20',
+        title: 'মহান বিজয় দিবস ও বিরুলিয়া ইউনিয়ন পরিষদ নির্বাচন ১, ২ ও ৩নং ওয়ার্ড',
+        category: 'পোস্টার ও লিফলেট',
+        desc: 'সালমা আক্তার • সংরক্ষিত মহিলা আসনের মেম্বার পদপ্রার্থী',
+        image: './sample-20.jpg'
       }
     ];
 
     const sampleCategories = [
       'সবগুলো',
       'মাহফিল ও মাদরাসা',
-      'বিজয় দিবস ও শুভেচ্ছা',
-      'নির্বাচন ও প্রচারণা',
       'ব্যানার ও ফেস্টুন',
-      'ভিজিটিং কার্ড',
       'পোস্টার ও লিফলেট',
       'ক্যাশ মেমো ও সিল',
+      'ভিজিটিং কার্ড',
       'বিয়ের কার্ড'
     ];
 
     let activeServiceGroup = 'সবগুলো সেবা (১০)';
     let activeSampleCategory = 'সবগুলো';
-
-    function isOwnerLoggedIn() {
-      return sessionStorage.getItem(OWNER_SESSION_KEY) === 'true';
-    }
-
-    function getDeletedDefaultIds() {
-      try {
-        return JSON.parse(localStorage.getItem(DELETED_DEFAULTS_KEY) || '[]');
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveDeletedDefaultIds(ids) {
-      localStorage.setItem(DELETED_DEFAULTS_KEY, JSON.stringify(ids));
-    }
-
-    function getOwnerCustomSamples() {
-      try {
-        return JSON.parse(localStorage.getItem(OWNER_SAMPLES_KEY) || '[]');
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveOwnerCustomSamples(items) {
-      localStorage.setItem(OWNER_SAMPLES_KEY, JSON.stringify(items));
-    }
-
-    function getAllSamples() {
-      const deletedIds = getDeletedDefaultIds();
-      const visibleDefaults = defaultSamples.filter((item) => !deletedIds.includes(item.id));
-      const customItems = getOwnerCustomSamples();
-      return [...customItems, ...visibleDefaults];
-    }
-
-    function openOwnerLoginModal() {
-      if (isOwnerLoggedIn()) {
-        syncOwnerUI();
-        document.getElementById('ownerPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-      document.getElementById('ownerPinError').classList.add('hidden');
-      document.getElementById('ownerPinInput').value = '';
-      const modal = document.getElementById('ownerLoginModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => document.getElementById('ownerPinInput').focus(), 100);
-    }
-
-    function closeOwnerLoginModal() {
-      const modal = document.getElementById('ownerLoginModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function handleOwnerLogin(event) {
-      event.preventDefault();
-      const pin = document.getElementById('ownerPinInput').value.trim();
-      if (pin === OWNER_PIN) {
-        sessionStorage.setItem(OWNER_SESSION_KEY, 'true');
-        closeOwnerLoginModal();
-        syncOwnerUI();
-        renderSamplesGrid();
-        document.getElementById('ownerPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      } else {
-        document.getElementById('ownerPinError').classList.remove('hidden');
-      }
-    }
-
-    function logoutOwner() {
-      sessionStorage.removeItem(OWNER_SESSION_KEY);
-      syncOwnerUI();
-      renderSamplesGrid();
-    }
-
-    function syncOwnerUI() {
-      const loggedIn = isOwnerLoggedIn();
-      const panel = document.getElementById('ownerPanel');
-      const triggerBtn = document.getElementById('ownerLoginTriggerBtn');
-      if (loggedIn) {
-        panel.classList.remove('hidden');
-        triggerBtn.innerHTML = '<i class="fa-solid fa-unlock text-emerald-600"></i><span>মালিক মোড চালু আছে</span>';
-      } else {
-        panel.classList.add('hidden');
-        triggerBtn.innerHTML = '<i class="fa-solid fa-lock text-slate-600"></i><span>মালিক প্যানেল (ছবি যোগ/ডিলিট)</span>';
-      }
-    }
-
-    function compressImageFile(file, maxWidth = 1000, quality = 0.78) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          const img = new Image();
-          img.onload = function () {
-            const canvas = document.createElement('canvas');
-            let width = img.width;
-            let height = img.height;
-
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
-            }
-
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function handleOwnerAddSample(event) {
-      event.preventDefault();
-      if (!isOwnerLoggedIn()) {
-        openOwnerLoginModal();
-        return;
-      }
-
-      const titleInput = document.getElementById('ownerSampleTitle');
-      const catInput = document.getElementById('ownerSampleCategory');
-      const fileInput = document.getElementById('ownerSampleFile');
-      const descInput = document.getElementById('ownerSampleDesc');
-      const submitBtn = document.getElementById('ownerAddSubmitBtn');
-
-      const file = fileInput.files?.[0];
-      if (!file) return;
-
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>ছবি প্রসেস হচ্ছে...</span>';
-
-      try {
-        const compressedImage = await compressImageFile(file);
-        const newItem = {
-          id: 'own-' + Date.now(),
-          title: titleInput.value.trim(),
-          category: catInput.value,
-          desc: descInput.value.trim(),
-          image: compressedImage,
-          isDefault: false
-        };
-
-        const customItems = getOwnerCustomSamples();
-        customItems.unshift(newItem);
-        saveOwnerCustomSamples(customItems);
-
-        document.getElementById('ownerAddSampleForm').reset();
-        activeSampleCategory = 'সবগুলো';
-        renderSampleFilters();
-        renderSamplesGrid();
-      } catch (err) {
-        alert('ছবি যোগ করতে সমস্যা হয়েছে। অন্য একটি ছবি চেষ্টা করুন।');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<i class="fa-solid fa-plus"></i><span>গ্যালারিতে ছবি যোগ করুন</span>';
-      }
-    }
-
-    function deleteSampleItem(id, isDefault) {
-      if (!isOwnerLoggedIn()) {
-        openOwnerLoginModal();
-        return;
-      }
-      if (!confirm('আপনি কি নিশ্চিতভাবে এই ছবিটি গ্যালারি থেকে ডিলিট করতে চান?')) {
-        return;
-      }
-
-      if (isDefault) {
-        const deletedIds = getDeletedDefaultIds();
-        if (!deletedIds.includes(id)) {
-          deletedIds.push(id);
-          saveDeletedDefaultIds(deletedIds);
-        }
-      } else {
-        const customItems = getOwnerCustomSamples().filter((item) => item.id !== id);
-        saveOwnerCustomSamples(customItems);
-      }
-
-      renderSamplesGrid();
-    }
-
-    function restoreDefaultSamples() {
-      if (!isOwnerLoggedIn()) {
-        openOwnerLoginModal();
-        return;
-      }
-      saveDeletedDefaultIds([]);
-      renderSamplesGrid();
-    }
 
     function toggleMobileMenu() {
       const menu = document.getElementById('mobileMenu');
@@ -1413,12 +1176,10 @@
     function renderSamplesGrid() {
       const grid = document.getElementById('samplesGrid');
       const emptyBox = document.getElementById('emptySamplesBox');
-      const loggedIn = isOwnerLoggedIn();
-      const allSamples = getAllSamples();
 
       const filtered = activeSampleCategory === 'সবগুলো'
-        ? allSamples
-        : allSamples.filter((item) => item.category === activeSampleCategory);
+        ? sampleItems
+        : sampleItems.filter((item) => item.category === activeSampleCategory);
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
@@ -1433,15 +1194,6 @@
           <div class="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col">
             <div onclick="openLightbox('${item.id}')" class="aspect-[4/3] bg-slate-200 overflow-hidden relative cursor-pointer">
               <img src="${item.image}" alt="${safeTitle}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-              ${
-                loggedIn
-                  ? `<button onclick="event.stopPropagation(); deleteSampleItem('${item.id}', ${Boolean(item.isDefault)})" class="absolute top-2.5 right-2.5 z-10 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow cursor-pointer" title="ছবি ডিলিট করুন">
-                      <i class="fa-solid fa-trash mr-1"></i>ডিলিট
-                    </button>`
-                  : `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-slate-900/75 text-white text-[10px] font-bold backdrop-blur-2xs">
-                      স্যাম্পল
-                    </span>`
-              }
               <div class="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition flex items-center justify-center">
                 <span class="opacity-0 group-hover:opacity-100 px-3 py-1.5 rounded-full bg-white/95 text-slate-900 text-xs font-bold shadow transition">
                   <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>বড় করে দেখুন
@@ -1467,7 +1219,7 @@
     }
 
     function openLightbox(id) {
-      const item = getAllSamples().find((s) => s.id === id);
+      const item = sampleItems.find((s) => s.id === id);
       if (!item) return;
 
       document.getElementById('lightboxImg').src = item.image;
@@ -1584,7 +1336,6 @@
     renderServiceFilters();
     renderServices();
     renderSampleFilters();
-    syncOwnerUI();
     renderSamplesGrid();
     initRevealObserver();
   </script>
