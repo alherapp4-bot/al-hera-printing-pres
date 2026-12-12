@@ -57,7 +57,7 @@
     </div>
   </div>
 
-  <!-- Header -->
+  <!-- Header & Mobile Menu -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3">
@@ -75,14 +75,32 @@
 
       <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
         <a href="#services" class="hover:text-cyan-600 transition">সেবাসমূহ</a>
+        <a href="#packages" class="hover:text-cyan-600 transition">কম্বো প্যাক</a>
         <a href="#samples" class="hover:text-cyan-600 transition">কাজের স্যাম্পল</a>
-        <a href="#contact" class="hover:text-cyan-600 transition">ঠিকানা</a>
+        <a href="#promo-video" class="hover:text-cyan-600 transition">প্রমো ভিডিও</a>
+        <a href="#faq" class="hover:text-cyan-600 transition">FAQ</a>
+        <a href="#contact" class="hover:text-cyan-600 transition">ম্যাপ ও ঠিকানা</a>
       </nav>
 
-      <button onclick="openOrderModal('সাধারণ অর্ডার')" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-md transition cursor-pointer">
-        <i class="fa-brands fa-whatsapp text-base"></i>
-        <span>অর্ডার করুন</span>
-      </button>
+      <div class="flex items-center gap-2">
+        <button onclick="openOrderModal('সাধারণ অর্ডার')" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-md transition cursor-pointer">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>অর্ডার করুন</span>
+        </button>
+        <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition cursor-pointer" aria-label="মোবাইল মেনু">
+          <i id="mobileMenuIcon" class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-1.5 text-sm font-semibold text-slate-700 shadow-lg">
+      <a href="#services" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-slate-50 hover:text-cyan-600">আমাদের সেবাসমূহ</a>
+      <a href="#packages" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-slate-50 hover:text-cyan-600">জনপ্রিয় কম্বো প্যাক</a>
+      <a href="#samples" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-slate-50 hover:text-cyan-600">কাজের স্যাম্পল গ্যালারি</a>
+      <a href="#promo-video" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-slate-50 hover:text-cyan-600">আমাদের প্রমো ভিডিও</a>
+      <a href="#faq" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-slate-50 hover:text-cyan-600">সাধারণ প্রশ্নোত্তর (FAQ)</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-slate-50 hover:text-cyan-600">ম্যাপ, ঠিকানা ও যোগাযোগ</a>
     </div>
   </header>
 
@@ -128,12 +146,18 @@
               <span class="font-bold text-slate-800">সকাল ৯:০০ টা থেকে রাত ১০:০০ টা পর্যন্ত</span>
             </div>
           </div>
-          <div class="flex items-center gap-3 p-3 rounded-2xl bg-cyan-50/70 border border-cyan-100">
-            <i class="fa-brands fa-whatsapp text-emerald-600 text-xl"></i>
-            <div>
-              <span class="block text-xs text-slate-500 font-medium">মোবাইল ও WhatsApp</span>
-              <span class="font-extrabold text-slate-900 tracking-wide">01645828084</span>
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-cyan-50/70 border border-cyan-100">
+            <div class="flex items-center gap-3">
+              <i class="fa-brands fa-whatsapp text-emerald-600 text-xl"></i>
+              <div>
+                <span class="block text-xs text-slate-500 font-medium">মোবাইল ও WhatsApp</span>
+                <span class="font-extrabold text-slate-900 tracking-wide">01645828084</span>
+              </div>
             </div>
+            <button onclick="copyPhoneNumber()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 transition cursor-pointer">
+              <i id="copyIcon" class="fa-regular fa-copy mr-1"></i>
+              <span id="copyText">কপি</span>
+            </button>
           </div>
         </div>
       </div>
@@ -151,8 +175,69 @@
     </div>
   </section>
 
+  <!-- Combo Packages -->
+  <section id="packages" class="py-16 bg-slate-50 border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-2">কম্বো প্যাক</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mb-2">নতুন ব্যবসা ও প্রচারণার সহজ কম্বো প্যাক</h2>
+        <p class="text-slate-600 text-sm">প্রয়োজন অনুযায়ী সাজানো প্যাকের বিস্তারিত ও রেট জানতে সরাসরি অর্ডার বাটনে ক্লিক করুন।</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-2xs flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-cyan-50 text-cyan-700 text-xs font-bold mb-3">শপ ও অফিস প্যাক</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">ব্যবসায়িক স্টার্টার প্যাক</h3>
+            <ul class="space-y-2 text-sm text-slate-700 mb-6">
+              <li><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i>ভিজিটিং কার্ড (ম্যাট বা গ্লসি)</li>
+              <li><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i>সিরিয়াল নম্বরসহ ক্যাশ মেমো / বিল বই</li>
+              <li><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i>অটো ইংক বা রাবার সিল</li>
+            </ul>
+          </div>
+          <button onclick="openOrderModal('ক্যাশ মেমো ও প্যাড (Cash Memo & Pad)', 'কম্বো প্যাক: ব্যবসায়িক স্টার্টার প্যাক-এর রেট ও বিস্তারিত জানতে চাই।')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+            <span>প্যাকের তথ্য ও অর্ডার</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border-2 border-cyan-500 shadow-md flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-3">সবচেয়ে জনপ্রিয়</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">প্রচার ও বিজ্ঞাপন প্যাক</h3>
+            <ul class="space-y-2 text-sm text-slate-700 mb-6">
+              <li><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i>ডিজিটাল ব্যানার (পিভিসি / পান্না)</li>
+              <li><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i>লিফলেট / হ্যান্ডবিল বা পোস্টার</li>
+              <li><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i>প্রয়োজন অনুযায়ী ফ্রেম বা ফেস্টুন</li>
+            </ul>
+          </div>
+          <button onclick="openOrderModal('ডিজিটাল ব্যানার (Digital Banner)', 'কম্বো প্যাক: প্রচার ও বিজ্ঞাপন প্যাক-এর রেট ও বিস্তারিত জানতে চাই।')" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>প্যাকের তথ্য ও অর্ডার</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-2xs flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold mb-3">অনুষ্ঠান ও মাহফিল প্যাক</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">ইভেন্ট ও মাহফিল প্যাক</h3>
+            <ul class="space-y-2 text-sm text-slate-700 mb-6">
+              <li><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i>মেইন ব্যানার ও স্টেজ ব্যানার</li>
+              <li><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i>পোস্টার বা দাওয়াত / বিয়ের কার্ড</li>
+              <li><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i>নির্ধারিত সময়ের মধ্যে প্রিন্ট ডেলিভারি</li>
+            </ul>
+          </div>
+          <button onclick="openOrderModal('পোস্টার (Poster)', 'কম্বো প্যাক: ইভেন্ট ও মাহফিল প্যাক-এর রেট ও বিস্তারিত জানতে চাই।')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+            <span>প্যাকের তথ্য ও অর্ডার</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Samples Gallery -->
-  <section id="samples" class="py-16 bg-slate-50 border-t border-slate-200/70">
+  <section id="samples" class="py-16 bg-white border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-8">
         <h2 class="text-3xl font-extrabold text-slate-900 mb-2">আমাদের কাজের নমুনা ছবি</h2>
@@ -164,8 +249,99 @@
     </div>
   </section>
 
-  <!-- Contact & Footer -->
-  <footer id="contact" class="bg-slate-950 text-slate-400 py-10 px-4 border-t border-slate-800">
+  <!-- Promo Video -->
+  <section id="promo-video" class="py-16 bg-slate-50 border-b border-slate-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold mb-2">প্রমো ভিডিও</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mb-2">আল-হেরা প্রিন্টিং প্রেসের প্রমো ভিডিও</h2>
+        <p class="text-slate-600 text-sm">আমাদের প্রিন্টিং সেবা, কাজের মান ও যোগাযোগের তথ্য এই ভিডিওতে দেখে নিন।</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-lg">
+        <div class="aspect-video w-full rounded-2xl overflow-hidden bg-slate-950">
+          <iframe
+            class="w-full h-full border-0"
+            src="https://www.youtube.com/embed/sBRPzWdkucc"
+            title="আল-হেরা প্রিন্টিং প্রেস প্রমো ভিডিও"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 bg-white border-b border-slate-200/70">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-cyan-100 text-cyan-800 text-xs font-bold mb-2">FAQ</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mb-2">সাধারণ প্রশ্নোত্তর</h2>
+      </div>
+      <div class="space-y-3">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+          <h3 class="font-bold text-slate-900 text-base mb-1">১. আমার কোনো রেডি ডিজাইন না থাকলে কি নতুন করে ডিজাইন করে দেবেন?</h3>
+          <p class="text-sm text-slate-600">হ্যাঁ, আপনার তথ্য, লোগো ও প্রয়োজন অনুযায়ী আমাদের পক্ষ থেকে নতুন ডিজাইন তৈরি করে প্রিন্ট করা হয়।</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+          <h3 class="font-bold text-slate-900 text-base mb-1">২. অর্ডার দিতে বা কাজের তথ্য পাঠাতে কীভাবে যোগাযোগ করব?</h3>
+          <p class="text-sm text-slate-600">যেকোনো <strong>"অর্ডার করুন"</strong> বাটনে ক্লিক করে সরাসরি <strong>01645828084</strong> WhatsApp নম্বরে তথ্য পাঠাতে পারেন অথবা কল করতে পারেন।</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+          <h3 class="font-bold text-slate-900 text-base mb-1">৩. কাজ সম্পন্ন হতে সাধারণত কতদিন সময় লাগে?</h3>
+          <p class="text-sm text-slate-600">কাজের ধরন ও পরিমাণের ওপর সময় নির্ভর করে। ব্যানার বা সিল দ্রুত এবং কার্ড, পোস্টার বা ক্যাশ মেমোর কাজ ডিজাইন চূড়ান্ত হওয়ার পর নির্ধারিত সময়ে সম্পন্ন করা হয়।</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+          <h3 class="font-bold text-slate-900 text-base mb-1">৪. দোকান কোন দিন ও কয়টা পর্যন্ত খোলা থাকে?</h3>
+          <p class="text-sm text-slate-600">আকরান বাজার, বিরুলিয়া, সাভারে প্রতিদিন <strong>সকাল ৯:০০ টা থেকে রাত ১০:০০ টা</strong> পর্যন্ত খোলা থাকে।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map & Contact -->
+  <section id="contact" class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">ম্যাপ ও ঠিকানা</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mb-2">আমাদের দোকানে আসুন বা সরাসরি কথা বলুন</h2>
+      </div>
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 bg-slate-900 text-white rounded-3xl p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs text-slate-400">দোকানের ঠিকানা</span>
+              <p class="font-bold text-white text-base">আকরান বাজার, বিরুলিয়া, সাভার, ঢাকা</p>
+            </div>
+            <div>
+              <span class="text-xs text-slate-400">খোলা ও বন্ধের সময়</span>
+              <p class="font-bold text-white text-base">সকাল ৯:০০ টা থেকে রাত ১০:০০ টা পর্যন্ত</p>
+            </div>
+            <div>
+              <span class="text-xs text-slate-400">মোবাইল / WhatsApp</span>
+              <p class="font-extrabold text-cyan-300 text-lg">01645828084</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-800">
+            <a href="tel:01645828084" class="py-2.5 px-3 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm text-center">কল করুন</a>
+            <a href="https://wa.me/8801645828084" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm text-center">WhatsApp</a>
+          </div>
+        </div>
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-slate-200 min-h-[320px] bg-white">
+          <iframe
+            title="আকরান বাজার, বিরুলিয়া, সাভার, ঢাকা ম্যাপ"
+            src="https://www.google.com/maps?q=Akran+Bazar,+Birulia,+Savar,+Dhaka&output=embed"
+            class="w-full h-full min-h-[320px] border-0"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-8 px-4 border-t border-slate-800">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
       <div>
         <p class="text-white font-bold text-base">আল-হেরা প্রিন্টিং প্রেস</p>
@@ -215,7 +391,7 @@
   <!-- Lightbox Modal -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4" onclick="closeLightbox()">
     <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
-      <div id="lightboxVisual" class="bg-slate-900 flex items-center justify-center max-h-[65vh] overflow-hidden relative min-h-[220px]">
+      <div class="bg-slate-900 flex items-center justify-center max-h-[65vh] overflow-hidden relative min-h-[220px]">
         <img id="lightboxImg" src="" alt="" class="max-h-[65vh] w-auto object-contain" />
         <button onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center absolute top-4 right-4 shadow cursor-pointer" aria-label="বন্ধ করুন">
           <i class="fa-solid fa-xmark"></i>
@@ -240,8 +416,8 @@
 
     const servicesData = [
       { title: 'ভিজিটিং কার্ড (Visiting Card)', icon: 'fa-id-card', desc: 'ম্যাট, গ্লসি, স্পট ইউভি ও প্রিমিয়াম কার্ডে আধুনিক ভিজিটিং কার্ড প্রিন্ট।' },
-      { title: 'পোস্টার (Poster)', icon: 'fa-scroll', desc: 'যেকোনো সাইজের প্রচারণামূলক, সামাজিক ও ব্যবসায়িক পোস্টার প্রিন্টিং।' },
-      { title: 'লিফলেট ও হ্যান্ডবিল (Leaflet)', icon: 'fa-file-lines', desc: 'আর্ট ও অফসেট পেপারে এক বা উভয় পৃষ্ঠার আকর্ষণীয় লিফলেট প্রিন্ট।' },
+      { title: 'পোস্টার (Poster)', icon: 'fa-scroll', desc: 'যেকোনো সাইজের প্রচারণামূলক, সামাজিক ও ব্যবসায়িক পোস্টার প্রিন্টিং।' },
+      { title: 'লিফলেট ও হ্যান্ডবিল (Leaflet)', icon: 'fa-file-lines', desc: 'আর্ট ও অফসেট পেপারে এক বা উভয় পৃষ্ঠার আকর্ষণীয় লিফলেট প্রিন্ট।' },
       { title: 'ডিজিটাল ব্যানার (Digital Banner)', icon: 'fa-panorama', desc: 'পিভিসি ও পান্না ফ্লেক্সে হাই-রেজোলিউশন ডিজিটাল ব্যানার প্রিন্ট।' },
       { title: 'ফেস্টুন (Festoon)', icon: 'fa-flag', desc: 'ফ্রেম বা ফিটিংসহ দৃষ্টিনন্দন ও টেকসই ফেস্টুন তৈরি।' },
       { title: 'ব্রোশিউর (Brochure)', icon: 'fa-book-open', desc: 'প্রতিষ্ঠান বা পণ্যের পরিচিতির জন্য বাই-ফোল্ড ও ট্রাই-ফোল্ড ব্রোশিউর।' },
@@ -252,30 +428,56 @@
     ];
 
     const sampleItems = [
-      { id: 'smp-1', title: 'দেউন বাগে জান্নাত কেন্দ্রীয় জামে মসজিদ ২য় বার্ষিক ওয়াজ মাহফিল', category: 'মাহফিল ও মাদরাসা', desc: 'দেউন, বিরুলিয়া, সাভার, ঢাকা • ২০ নভেম্বর ২০২৬', image: './sample-1.jpg' },
-      { id: 'smp-2', title: 'ভাই ভাই জেনারেল স্টোর ব্যানার ডিজাইন', category: 'ব্যানার ও ফেস্টুন', desc: 'আকরান বাজার সাদুল্লাহপুর রোড, বিরুলিয়া, সাভার, ঢাকা', image: './sample-2.jpg' },
-      { id: 'smp-3', title: 'ভূঁইয়া দারুল উলূম কাকাবো মাদরাসা ভর্তি চলছে (সবুজ)', category: 'মাহফিল ও মাদরাসা', desc: 'কাকাবো, বিরুলিয়া, সাভার, ঢাকা • ২০২৭ শিক্ষাবর্ষ', image: './sample-3.jpg' },
-      { id: 'smp-4', title: 'ভূঁইয়া দারুল উলূম কাকাবো মাদরাসা ভর্তি চলছে (নীল)', category: 'মাহফিল ও মাদরাসা', desc: 'কাকাবো, বিরুলিয়া, সাভার, ঢাকা • ২০২৭ শিক্ষাবর্ষ', image: './sample-4.jpg' },
-      { id: 'smp-5', title: 'মাদরাসা মুআয ইবনে জাবাল রাযি. ভর্তি চলছে ডিজাইন', category: 'মাহফিল ও মাদরাসা', desc: 'খেয়াঘাট, কাকাবো, বিরুলিয়া, সাভার, ঢাকা', image: './sample-5.jpg' },
-      { id: 'smp-6', title: 'বিরুলিয়া উলামা ও ইমাম পরিষদ ওয়াজ মাহফিল গেট ডিজাইন', category: 'মাহফিল ও মাদরাসা', desc: 'আকরান উচ্চ বিদ্যালয় ও কলেজ মাঠ, বিরুলিয়া, সাভার, ঢাকা', image: './sample-6.jpg' },
-      { id: 'smp-7', title: 'বিরুলিয়া উলামা ও ইমাম পরিষদ ওয়াজ মাহফিল ব্যানার', category: 'ব্যানার ও ফেস্টুন', desc: 'আকরান উচ্চ বিদ্যালয় ও কলেজ মাঠ, বিরুলিয়া, সাভার, ঢাকা', image: './sample-7.jpg' },
-      { id: 'smp-8', title: 'বিরুলিয়া উলামা ও ইমাম পরিষদ ওয়াজ মাহফিল ফ্লেক্স', category: 'ব্যানার ও ফেস্টুন', desc: 'আকরান উচ্চ বিদ্যালয় ও কলেজ মাঠ, বিরুলিয়া, সাভার, ঢাকা', image: './sample-8.jpg' },
-      { id: 'smp-9', title: 'মারকাযুল কোরআন ওয়াস সুন্নাহ মাদরাসা ভর্তি উৎসব ২০২৭', category: 'মাহফিল ও মাদরাসা', desc: 'মারকায কমপ্লেক্স, খেয়াঘাট, বিরুলিয়া, সাভার, ঢাকা', image: './sample-9.jpg' },
-      { id: 'smp-10', title: 'বিরুলিয়া উলামা ও ইমাম পরিষদ ওয়াজ মাহফিল পোস্টার', category: 'পোস্টার ও লিফলেট', desc: 'আকরান উচ্চ বিদ্যালয় ও কলেজ মাঠ, বিরুলিয়া, সাভার, ঢাকা', image: './sample-10.jpg' },
-      { id: 'smp-11', title: 'মাদরাসাতুল ইতকান আল ইসলামিয়া ঢাকা ৬ষ্ঠ বার্ষিক ওয়াজ মাহফিল', category: 'মাহফিল ও মাদরাসা', desc: 'খাইরুল ভাই এর দোকান সংলগ্ন মাঠ, আকরান, বিরুলিয়া, সাভার, ঢাকা', image: './sample-11.jpg' },
-      { id: 'smp-12', title: 'কাকাবো যুবসমাজ ও এলাকাবাসী ২য় বার্ষিক ওয়াজ মাহফিল', category: 'মাহফিল ও মাদরাসা', desc: 'কাকাবো স্কুল মাঠ, বিরুলিয়া, সাভার, ঢাকা • ১৪ ডিসেম্বর ২০২৬', image: './sample-12.jpg' },
-      { id: 'smp-13', title: 'মিরপুর স্যানিটারী এন্ড ডোর হাউজ ক্যাশ মেমো / চালান', category: 'ক্যাশ মেমো ও সিল', desc: 'আলী মোল্লা সুপার মার্কেট, আকরান বাজার, বিরুলিয়া, সাভার, ঢাকা', image: './sample-13.jpg' },
-      { id: 'smp-14', title: 'বেগম খালেদা জিয়া’র ১ম মৃত্যু বার্ষিকীতে বিনম্র শ্রদ্ধা', category: 'পোস্টার ও লিফলেট', desc: 'স্মরণ ও শ্রদ্ধা ডিজাইন • ৩০ ডিসেম্বর ২০২৬', image: './sample-14.jpg' },
-      { id: 'smp-15', title: 'চারাবাগ কুমকুমারী পোষাক শিল্প শ্রমিক ও এলাকাবাসী ১৩তম ওয়াজ মাহফিল', category: 'মাহফিল ও মাদরাসা', desc: 'মৃধাবাড়ী, কুমকুমারী, আশুলিয়া, সাভার, ঢাকা', image: './sample-15.jpg' },
+      { id: 'smp-1', title: 'দেউন বাগে জান্নাত কেন্দ্রীয় জামে মসজিদ ২য় বার্ষিক ওয়াজ মাহফিল', category: 'মাহফিল ও মাদরাসা', desc: 'দেউন, বিরুলিয়া, সাভার, ঢাকা • ২০ নভেম্বর ২০২৬', image: './sample-1.jpg' },
+      { id: 'smp-2', title: 'ভাই ভাই জেনারেল স্টোর ব্যানার ডিজাইন', category: 'ব্যানার ও ফেস্টুন', desc: 'আকরান বাজার সাদুল্লাহপুর রোড, বিরুলিয়া, সাভার, ঢাকা', image: './sample-2.jpg' },
+      { id: 'smp-3', title: 'ভূঁইয়া দারুল উলূম কাকাবো মাদরাসা ভর্তি চলছে (সবুজ)', category: 'মাহফিল ও মাদরাসা', desc: 'কাকাবো, বিরুলিয়া, সাভার, ঢাকা • ২০২৭ শিক্ষাবর্ষ', image: './sample-3.jpg' },
+      { id: 'smp-4', title: 'ভূঁইয়া দারুল উলূম কাকাবো মাদরাসা ভর্তি চলছে (নীল)', category: 'মাহফিল ও মাদরাসা', desc: 'কাকাবো, বিরুলিয়া, সাভার, ঢাকা • ২০২৭ শিক্ষাবর্ষ', image: './sample-4.jpg' },
+      { id: 'smp-5', title: 'মাদরাসা মুআয ইবনে জাবাল রাযি. ভর্তি চলছে ডিজাইন', category: 'মাহফিল ও মাদরাসা', desc: 'খেয়াঘাট, কাকাবো, বিরুলিয়া, সাভার, ঢাকা', image: './sample-5.jpg' },
+      { id: 'smp-6', title: 'বিরুলিয়া উলামা ও ইমাম পরিষদ ওয়াজ মাহফিল গেট ডিজাইন', category: 'মাহফিল ও মাদরাসা', desc: 'আকরান উচ্চ বিদ্যালয় ও কলেজ মাঠ, বিরুলিয়া, সাভার, ঢাকা', image: './sample-6.jpg' },
+      { id: 'smp-7', title: 'বিরুলিয়া উলামা ও ইমাম পরিষদ ওয়াজ মাহফিল ব্যানার', category: 'ব্যানার ও ফেস্টুন', desc: 'আকরান উচ্চ বিদ্যালয় ও কলেজ মাঠ, বিরুলিয়া, সাভার, ঢাকা', image: './sample-7.jpg' },
+      { id: 'smp-8', title: 'বিরুলিয়া উলামা ও ইমাম পরিষদ ওয়াজ মাহফিল ফ্লেক্স', category: 'ব্যানার ও ফেস্টুন', desc: 'আকরান উচ্চ বিদ্যালয় ও কলেজ মাঠ, বিরুলিয়া, সাভার, ঢাকা', image: './sample-8.jpg' },
+      { id: 'smp-9', title: 'মারকাযুল কোরআন ওয়াস সুন্নাহ মাদরাসা ভর্তি উৎসব ২০২৭', category: 'মাহফিল ও মাদরাসা', desc: 'মারকায কমপ্লেক্স, খেয়াঘাট, বিরুলিয়া, সাভার, ঢাকা', image: './sample-9.jpg' },
+      { id: 'smp-10', title: 'বিরুলিয়া উলামা ও ইমাম পরিষদ ওয়াজ মাহফিল পোস্টার', category: 'পোস্টার ও লিফলেট', desc: 'আকরান উচ্চ বিদ্যালয় ও কলেজ মাঠ, বিরুলিয়া, সাভার, ঢাকা', image: './sample-10.jpg' },
+      { id: 'smp-11', title: 'মাদরাসাতুল ইতকান আল ইসলামিয়া ঢাকা ৬ষ্ঠ বার্ষিক ওয়াজ মাহফিল', category: 'মাহফিল ও মাদরাসা', desc: 'খাইরুল ভাই এর দোকান সংলগ্ন মাঠ, আকরান, বিরুলিয়া, সাভার, ঢাকা', image: './sample-11.jpg' },
+      { id: 'smp-12', title: 'কাকাবো যুবসমাজ ও এলাকাবাসী ২য় বার্ষিক ওয়াজ মাহফিল', category: 'মাহফিল ও মাদরাসা', desc: 'কাকাবো স্কুল মাঠ, বিরুলিয়া, সাভার, ঢাকা • ১৪ ডিসেম্বর ২০২৬', image: './sample-12.jpg' },
+      { id: 'smp-13', title: 'মিরপুর স্যানিটারী এন্ড ডোর হাউজ ক্যাশ মেমো / চালান', category: 'ক্যাশ মেমো ও সিল', desc: 'আলী মোল্লা সুপার মার্কেট, আকরান বাজার, বিরুলিয়া, সাভার, ঢাকা', image: './sample-13.jpg' },
+      { id: 'smp-14', title: 'বেগম খালেদা জিয়া’র ১ম মৃত্যু বার্ষিকীতে বিনম্র শ্রদ্ধা', category: 'পোস্টার ও লিফলেট', desc: 'স্মরণ ও শ্রদ্ধা ডিজাইন • ৩০ ডিসেম্বর ২০২৬', image: './sample-14.jpg' },
+      { id: 'smp-15', title: 'চারাবাগ কুমকুমারী পোষাক শিল্প শ্রমিক ও এলাকাবাসী ১৩তম ওয়াজ মাহফিল', category: 'মাহফিল ও মাদরাসা', desc: 'মৃধাবাড়ী, কুমকুমারী, আশুলিয়া, সাভার, ঢাকা', image: './sample-15.jpg' },
       { id: 'smp-16', title: 'বাংলাদেশ খেলাফত মজলিস সদস্য সংগ্রহ চলছে ডিজাইন', category: 'পোস্টার ও লিফলেট', desc: 'তুরাগ থানা, ঢাকা মহানগর উত্তর', image: './sample-16.jpg' },
-      { id: 'smp-17', title: 'ডাঃ দেওয়ান মোঃ সালাউদ্দিন বাবু শুভেচ্ছা স্বাগতম ব্যানার', category: 'ব্যানার ও ফেস্টুন', desc: 'সৌজন্যে: বিরুলিয়া ইউনিয়ন কৃষক দল', image: './sample-17.jpg' },
-      { id: 'smp-18', title: 'চারাবাগ কুমকুমারী ওয়াজ মাহফিল ডিজাইন', category: 'মাহফিল ও মাদরাসা', desc: 'কুমকুমারী, আশুলিয়া, সাভার, ঢাকা • ১১ ডিসেম্বর ২০২৬', image: './sample-18.jpg' },
-      { id: 'smp-19', title: 'বিরুলিয়া ইউনিয়ন পরিষদ নির্বাচন ৭, ৮ ও ৯নং ওয়ার্ড মেম্বার পদপ্রার্থী', category: 'পোস্টার ও লিফলেট', desc: 'মোসাঃ রোজিনা দেওয়ান • সংরক্ষিত মহিলা আসন', image: './sample-19.jpg' },
-      { id: 'smp-20', title: 'মহান বিজয় দিবস ও বিরুলিয়া ইউনিয়ন পরিষদ নির্বাচন ১, ২ ও ৩নং ওয়ার্ড', category: 'পোস্টার ও লিফলেট', desc: 'সালমা আক্তার • সংরক্ষিত মহিলা আসনের মেম্বার পদপ্রার্থী', image: './sample-20.jpg' }
+      { id: 'smp-17', title: 'ডাঃ দেওয়ান মোঃ সালাউদ্দিন বাবু শুভেচ্ছা স্বাগতম ব্যানার', category: 'ব্যানার ও ফেস্টুন', desc: 'সৌজন্যে: বিরুলিয়া ইউনিয়ন কৃষক দল', image: './sample-17.jpg' },
+      { id: 'smp-18', title: 'চারাবাগ কুমকুমারী ওয়াজ মাহফিল ডিজাইন', category: 'মাহফিল ও মাদরাসা', desc: 'কুমকুমারী, আশুলিয়া, সাভার, ঢাকা • ১১ ডিসেম্বর ২০২৬', image: './sample-18.jpg' },
+      { id: 'smp-19', title: 'বিরুলিয়া ইউনিয়ন পরিষদ নির্বাচন ৭, ৮ ও ৯নং ওয়ার্ড মেম্বার পদপ্রার্থী', category: 'পোস্টার ও লিফলেট', desc: 'মোসাঃ রোজিনা দেওয়ান • সংরক্ষিত মহিলা আসন', image: './sample-19.jpg' },
+      { id: 'smp-20', title: 'মহান বিজয় দিবস ও বিরুলিয়া ইউনিয়ন পরিষদ নির্বাচন ১, ২ ও ৩নং ওয়ার্ড', category: 'পোস্টার ও লিফলেট', desc: 'সালমা আক্তার • সংরক্ষিত মহিলা আসনের মেম্বার পদপ্রার্থী', image: './sample-20.jpg' }
     ];
 
     const sampleCategories = ['সবগুলো', 'মাহফিল ও মাদরাসা', 'ব্যানার ও ফেস্টুন', 'পোস্টার ও লিফলেট', 'ক্যাশ মেমো ও সিল'];
     let activeSampleCategory = 'সবগুলো';
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('mobileMenuIcon');
+      menu.classList.toggle('hidden');
+      icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('mobileMenuIcon');
+      menu.classList.add('hidden');
+      icon.className = 'fa-solid fa-bars text-base';
+    }
+
+    function copyPhoneNumber() {
+      navigator.clipboard?.writeText('01645828084').catch(() => {});
+      const copyText = document.getElementById('copyText');
+      const copyIcon = document.getElementById('copyIcon');
+      copyText.textContent = 'কপি হয়েছে';
+      copyIcon.className = 'fa-solid fa-check mr-1 text-emerald-600';
+      setTimeout(() => {
+        copyText.textContent = 'কপি';
+        copyIcon.className = 'fa-regular fa-copy mr-1';
+      }, 2000);
+    }
 
     function renderServices() {
       const grid = document.getElementById('servicesGrid');
@@ -324,7 +526,7 @@
       renderSamplesGrid();
     }
 
-    function handleSampleImgError(imgEl, title, category) {
+    function handleSampleImgError(imgEl) {
       imgEl.style.display = 'none';
       const fallback = imgEl.parentElement.querySelector('.img-fallback');
       if (fallback) fallback.classList.remove('hidden');
